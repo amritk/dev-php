@@ -123,7 +123,7 @@ class Client extends BaseClient
         $headers = [
             'Content-Type' => 'application/json',
             'Accept' => 'application/json',
-            'User-Agent' => sprintf('DemoApiScalarGalaxy/PHP %s', VERSION),
+            'User-Agent' => sprintf('ScalarGalaxy/PHP %s', VERSION),
             'X-Scalar-Lang' => 'php',
             'X-Scalar-Package-Version' => VERSION,
             'X-Scalar-Arch' => Util::machtype(),
