@@ -55,14 +55,14 @@ Pass credentials to the generated client constructor. Environment variables are 
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `bearerAuth` | `string \| provider` | - | JWT Bearer token authentication Defaults to BEARER_AUTH. |
-| `basicAuthUsername` | `string \| provider` | - | Credential sent with every request. Defaults to BASIC_AUTH_USERNAME. |
-| `basicAuthPassword` | `string \| provider` | - | Credential sent with every request. Defaults to BASIC_AUTH_PASSWORD. |
-| `apiKeyHeader` | `string \| provider` | - | API key request header Defaults to API_KEY_HEADER. |
-| `apiKeyQuery` | `string \| provider` | - | API key query parameter Defaults to API_KEY_QUERY. |
-| `apiKeyCookie` | `string \| provider` | - | API key browser cookie Defaults to API_KEY_COOKIE. |
-| `oAuth2` | `string \| provider` | - | OAuth 2.0 authentication Defaults to O_AUTH2. |
-| `openIDConnect` | `string \| provider` | - | OpenID Connect Authentication Defaults to OPEN_ID_CONNECT. |
+| `bearerAuth` | `string\|null` | - | JWT Bearer token authentication Defaults to BEARER_AUTH. |
+| `basicAuthUsername` | `string\|null` | - | Credential sent with every request. Defaults to BASIC_AUTH_USERNAME. |
+| `basicAuthPassword` | `string\|null` | - | Credential sent with every request. Defaults to BASIC_AUTH_PASSWORD. |
+| `apiKeyHeader` | `string\|null` | - | API key request header Defaults to API_KEY_HEADER. |
+| `apiKeyQuery` | `string\|null` | - | API key query parameter Defaults to API_KEY_QUERY. |
+| `apiKeyCookie` | `string\|null` | - | API key browser cookie Defaults to API_KEY_COOKIE. |
+| `oAuth2` | `string\|null` | - | OAuth 2.0 authentication Defaults to O_AUTH2. |
+| `openIDConnect` | `string\|null` | - | OpenID Connect Authentication Defaults to OPEN_ID_CONNECT. |
 
 Declared schemes:
 

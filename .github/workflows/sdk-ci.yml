@@ -20,4 +20,9 @@ jobs:
           php-version: "8.1"
       - run: composer validate --no-check-publish
       - run: composer install --no-interaction --no-progress
-      - run: php tests/smoke-test.php
+      # No smoke test runs here, by design. The generated smoke test (when this SDK ships one) calls
+      # every operation against the client's configured server, and this workflow has no mock
+      # server: with no base URL override the client falls back to the API's live environment, so
+      # the step would either fail unauthenticated or, once a key is configured, make real create and
+      # delete calls. Run it against a mock or sandbox server by setting the client's base URL
+      # environment variable.
