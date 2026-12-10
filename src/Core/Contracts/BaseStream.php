@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Core\Contracts;
+namespace ScalarBw0gpDevPythonPypiTest\Core\Contracts;
 
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\Contracts\Converter;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\Contracts\ConverterSource;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\Converter;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\ConverterSource;
 
 /**
  * @internal

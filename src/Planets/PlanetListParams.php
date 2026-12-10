@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Planets;
+namespace ScalarBw0gpDevPythonPypiTest\Planets;
 
-use ScalarBw0gpDevTypescriptTest\Core\Attributes\Optional;
-use ScalarBw0gpDevTypescriptTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevTypescriptTest\Core\Concerns\SdkParams;
-use ScalarBw0gpDevTypescriptTest\Core\Contracts\BaseModel;
+use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Optional;
+use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
+use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkParams;
+use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
 
 /**
  * It's easy to say you know them all, but do you really? Retrieve all the planets and check whether you missed one.
  *
- * @see ScalarBw0gpDevTypescriptTest\Services\PlanetsService::list()
+ * @see ScalarBw0gpDevPythonPypiTest\Services\PlanetsService::list()
  *
  * @phpstan-type PlanetListParamsShape = array{limit?: int|null, offset?: int|null}
  */

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Authentication;
+namespace ScalarBw0gpDevPythonPypiTest\Authentication;
 
-use ScalarBw0gpDevTypescriptTest\Core\Attributes\Optional;
-use ScalarBw0gpDevTypescriptTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevTypescriptTest\Core\Contracts\BaseModel;
+use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Optional;
+use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
+use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
 
 /**
  * A token to authenticate a user.

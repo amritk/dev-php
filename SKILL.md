@@ -1,16 +1,16 @@
 ---
 name: scalar-galaxy-php-sdk
-description: "PHP SDK for Scalar Galaxy API. Use when writing PHP code that calls Scalar Galaxy API with the acme/dev-php-test package: installing it, constructing and authenticating the client, and calling API operations."
+description: "PHP SDK for Scalar Galaxy API. Use when writing PHP code that calls Scalar Galaxy API with the scalar-bw0gp/dev-python-pypi-test package: installing it, constructing and authenticating the client, and calling API operations."
 ---
 
 # Scalar Galaxy PHP SDK
 
-Generated PHP client for Scalar Galaxy API, published as `acme/dev-php-test`. Use the generated client instead of hand-writing HTTP requests.
+Generated PHP client for Scalar Galaxy API, published as `scalar-bw0gp/dev-python-pypi-test`. Use the generated client instead of hand-writing HTTP requests.
 
 ## Install
 
 ```sh
-composer require acme/dev-php-test
+composer require scalar-bw0gp/dev-python-pypi-test
 ```
 
 ## Client setup and authentication
@@ -18,7 +18,7 @@ composer require acme/dev-php-test
 ```php
 <?php
 
-use ScalarBw0gpDevTypescriptTest\Client;
+use ScalarBw0gpDevPythonPypiTest\Client;
 
 $client = new Client(bearerAuth: getenv('BEARER_AUTH') ?: null);
 ```
@@ -26,8 +26,8 @@ $client = new Client(bearerAuth: getenv('BEARER_AUTH') ?: null);
 Provide credentials using the options below. Environment variables are read automatically when the target runtime supports them:
 
 - `bearerAuth` (env: `BEARER_AUTH`) — JWT Bearer token authentication
-- `basicAuthUsername` (env: `BASIC_AUTH_USERNAME`) — Credential sent with every request.
-- `basicAuthPassword` (env: `BASIC_AUTH_PASSWORD`) — Credential sent with every request.
+- `basicAuthUsername` (env: `BASIC_AUTH_USERNAME`) — Credential sent with the requests whose operation's security accepts it.
+- `basicAuthPassword` (env: `BASIC_AUTH_PASSWORD`) — Credential sent with the requests whose operation's security accepts it.
 - `apiKeyHeader` (env: `API_KEY_HEADER`) — API key request header
 - `apiKeyQuery` (env: `API_KEY_QUERY`) — API key query parameter
 - `apiKeyCookie` (env: `API_KEY_COOKIE`) — API key browser cookie
@@ -39,7 +39,7 @@ Provide credentials using the options below. Environment variables are read auto
 ```php
 <?php
 
-use ScalarBw0gpDevTypescriptTest\Client;
+use ScalarBw0gpDevPythonPypiTest\Client;
 
 $client = new Client(bearerAuth: getenv('BEARER_AUTH') ?: null);
 
@@ -56,9 +56,9 @@ Non-success responses throw generated API errors. Error objects expose status, h
 
 ## Requirements
 
-- PHP >=8.1
+- PHP ^8.2
 
 ## Reference files
 
-- [README.md](./README.md) — full feature tour: client options, request options, retries and timeouts.
+- [README.md](./README.md) — full feature tour: client options, request options, retries and timeouts, undocumented requests, logging.
 - [api.md](./api.md) — complete catalogue of every operation with request and response types.

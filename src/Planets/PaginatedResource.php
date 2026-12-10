@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Planets;
+namespace ScalarBw0gpDevPythonPypiTest\Planets;
 
-use ScalarBw0gpDevTypescriptTest\Core\Attributes\Optional;
-use ScalarBw0gpDevTypescriptTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevTypescriptTest\Core\Contracts\BaseModel;
-use ScalarBw0gpDevTypescriptTest\Planets\PaginatedResource\Meta;
+use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Optional;
+use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
+use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
+use ScalarBw0gpDevPythonPypiTest\Planets\PaginatedResource\Meta;
 
 /**
  * A paginated resource.
  *
- * @phpstan-import-type MetaShape from \ScalarBw0gpDevTypescriptTest\Planets\PaginatedResource\Meta
+ * @phpstan-import-type MetaShape from \ScalarBw0gpDevPythonPypiTest\Planets\PaginatedResource\Meta
  *
  * @phpstan-type PaginatedResourceShape = array{meta?: null|Meta|MetaShape}
  */

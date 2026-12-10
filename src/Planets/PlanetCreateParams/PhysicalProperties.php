@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Planets\PlanetCreateParams;
+namespace ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams;
 
-use ScalarBw0gpDevTypescriptTest\Core\Attributes\Optional;
-use ScalarBw0gpDevTypescriptTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevTypescriptTest\Core\Contracts\BaseModel;
-use ScalarBw0gpDevTypescriptTest\Planets\PlanetCreateParams\PhysicalProperties\Temperature;
+use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Optional;
+use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
+use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
+use ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\PhysicalProperties\Temperature;
 
 /**
- * @phpstan-import-type TemperatureShape from \ScalarBw0gpDevTypescriptTest\Planets\PlanetCreateParams\PhysicalProperties\Temperature
+ * @phpstan-import-type TemperatureShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\PhysicalProperties\Temperature
  *
  * @phpstan-type PhysicalPropertiesShape = array{
  *   gravity?: float|null,

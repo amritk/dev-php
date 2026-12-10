@@ -17,12 +17,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
         with:
-          php-version: "8.1"
-      - run: composer validate --no-check-publish
+          php-version: "8.2"
+      - run: composer validate --strict
       - run: composer install --no-interaction --no-progress
-      # No smoke test runs here, by design. The generated smoke test (when this SDK ships one) calls
-      # every operation against the client's configured server, and this workflow has no mock
-      # server: with no base URL override the client falls back to the API's live environment, so
-      # the step would either fail unauthenticated or, once a key is configured, make real create and
-      # delete calls. Run it against a mock or sandbox server by setting the client's base URL
-      # environment variable.
+      # No smoke test runs here, by design. The generated smoke tests (when this SDK ships them) call
+      # every operation, and this workflow has no mock server to point them at. Without
+      # TEST_API_BASE_URL every test skips, so running them here would pass without checking
+      # anything; run them against a mock or sandbox server by setting TEST_API_BASE_URL.

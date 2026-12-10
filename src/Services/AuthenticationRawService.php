@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Services;
+namespace ScalarBw0gpDevPythonPypiTest\Services;
 
-use ScalarBw0gpDevTypescriptTest\Authentication\AuthenticationCreateTokenParams;
-use ScalarBw0gpDevTypescriptTest\Authentication\AuthenticationCreateUserParams;
-use ScalarBw0gpDevTypescriptTest\Authentication\Token;
-use ScalarBw0gpDevTypescriptTest\Authentication\User;
-use ScalarBw0gpDevTypescriptTest\Client;
-use ScalarBw0gpDevTypescriptTest\Core\Contracts\BaseResponse;
-use ScalarBw0gpDevTypescriptTest\Core\Exceptions\APIException;
-use ScalarBw0gpDevTypescriptTest\RequestOptions;
-use ScalarBw0gpDevTypescriptTest\ServiceContracts\AuthenticationRawContract;
+use ScalarBw0gpDevPythonPypiTest\Authentication\AuthenticationCreateTokenParams;
+use ScalarBw0gpDevPythonPypiTest\Authentication\AuthenticationCreateUserParams;
+use ScalarBw0gpDevPythonPypiTest\Authentication\Token;
+use ScalarBw0gpDevPythonPypiTest\Authentication\User;
+use ScalarBw0gpDevPythonPypiTest\Client;
+use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseResponse;
+use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\APIException;
+use ScalarBw0gpDevPythonPypiTest\RequestOptions;
+use ScalarBw0gpDevPythonPypiTest\ServiceContracts\AuthenticationRawContract;
 
 /**
  * Some endpoints are public, but some require authentication. We provide all the required endpoints to create an account and authorize yourself.
  *
- * @phpstan-import-type RequestOpts from \ScalarBw0gpDevTypescriptTest\RequestOptions
+ * @phpstan-import-type RequestOpts from \ScalarBw0gpDevPythonPypiTest\RequestOptions
  */
 final class AuthenticationRawService implements AuthenticationRawContract
 {

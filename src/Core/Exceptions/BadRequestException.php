@@ -1,9 +1,9 @@
 <?php
 
-namespace ScalarBw0gpDevTypescriptTest\Core\Exceptions;
+namespace ScalarBw0gpDevPythonPypiTest\Core\Exceptions;
 
 class BadRequestException extends APIStatusException
 {
     /** @var string */
-    protected const DESC = 'ScalarBw0gpDevTypescriptTest Bad Request Exception';
+    protected const DESC = 'ScalarBw0gpDevPythonPypiTest Bad Request Exception';
 }

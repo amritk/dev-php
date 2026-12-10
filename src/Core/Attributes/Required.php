@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Core\Attributes;
+namespace ScalarBw0gpDevPythonPypiTest\Core\Attributes;
 
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\Contracts\Converter;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\Contracts\ConverterSource;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\EnumOf;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\ListOf;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\MapOf;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\Converter;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\ConverterSource;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\EnumOf;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\ListOf;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\MapOf;
 
 /**
  * @internal

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Core\Conversion;
+namespace ScalarBw0gpDevPythonPypiTest\Core\Conversion;
 
 /**
  * @internal

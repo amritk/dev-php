@@ -2,40 +2,40 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Planets;
+namespace ScalarBw0gpDevPythonPypiTest\Planets;
 
-use ScalarBw0gpDevTypescriptTest\Authentication\User;
-use ScalarBw0gpDevTypescriptTest\Core\Attributes\Optional;
-use ScalarBw0gpDevTypescriptTest\Core\Attributes\Required;
-use ScalarBw0gpDevTypescriptTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevTypescriptTest\Core\Concerns\SdkParams;
-use ScalarBw0gpDevTypescriptTest\Core\Contracts\BaseModel;
-use ScalarBw0gpDevTypescriptTest\Planets\PlanetUpdateParams\Atmosphere;
-use ScalarBw0gpDevTypescriptTest\Planets\PlanetUpdateParams\PhysicalProperties;
-use ScalarBw0gpDevTypescriptTest\Planets\PlanetUpdateParams\Type;
+use ScalarBw0gpDevPythonPypiTest\Authentication\UserParam;
+use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Optional;
+use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Required;
+use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
+use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkParams;
+use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
+use ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Atmosphere;
+use ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\PhysicalProperties;
+use ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Type;
 
 /**
  * Sometimes you make mistakes, that's fine. No worries, you can update all planets.
  *
- * @see ScalarBw0gpDevTypescriptTest\Services\PlanetsService::update()
+ * @see ScalarBw0gpDevPythonPypiTest\Services\PlanetsService::update()
  *
- * @phpstan-import-type AtmosphereShape from \ScalarBw0gpDevTypescriptTest\Planets\PlanetUpdateParams\Atmosphere
- * @phpstan-import-type UserShape from \ScalarBw0gpDevTypescriptTest\Authentication\User
- * @phpstan-import-type PhysicalPropertiesShape from \ScalarBw0gpDevTypescriptTest\Planets\PlanetUpdateParams\PhysicalProperties
- * @phpstan-import-type SatelliteShape from \ScalarBw0gpDevTypescriptTest\Planets\Satellite
+ * @phpstan-import-type AtmosphereShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Atmosphere
+ * @phpstan-import-type UserParamShape from \ScalarBw0gpDevPythonPypiTest\Authentication\UserParam
+ * @phpstan-import-type PhysicalPropertiesShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\PhysicalProperties
+ * @phpstan-import-type SatelliteParamShape from \ScalarBw0gpDevPythonPypiTest\Planets\SatelliteParam
  *
  * @phpstan-type PlanetUpdateParamsShape = array{
  *   name: string,
  *   type: Type|value-of<Type>,
  *   atmosphere?: list<Atmosphere|AtmosphereShape>|null,
- *   creator?: null|User|UserShape,
+ *   creator?: null|UserParam|UserParamShape,
  *   description?: string|null,
  *   discoveredAt?: \DateTimeInterface|null,
  *   failureCallbackURL?: string|null,
  *   habitabilityIndex?: float|null,
  *   image?: string|null,
  *   physicalProperties?: null|PhysicalProperties|PhysicalPropertiesShape,
- *   satellites?: list<Satellite|SatelliteShape>|null,
+ *   satellites?: list<SatelliteParam|SatelliteParamShape>|null,
  *   successCallbackURL?: string|null,
  *   tags?: list<string>|null,
  * }
@@ -65,7 +65,7 @@ final class PlanetUpdateParams implements BaseModel
      * A user.
      */
     #[Optional]
-    public ?User $creator;
+    public ?UserParam $creator;
 
     #[Optional(nullable: true)]
     public ?string $description;
@@ -91,8 +91,8 @@ final class PlanetUpdateParams implements BaseModel
     #[Optional]
     public ?PhysicalProperties $physicalProperties;
 
-    /** @var list<Satellite>|null $satellites */
-    #[Optional(list: Satellite::class)]
+    /** @var list<SatelliteParam>|null $satellites */
+    #[Optional(list: SatelliteParam::class)]
     public ?array $satellites;
 
     /**
@@ -131,16 +131,16 @@ final class PlanetUpdateParams implements BaseModel
      *
      * @param Type|value-of<Type> $type
      * @param list<Atmosphere|AtmosphereShape>|null $atmosphere
-     * @param User|UserShape|null $creator
+     * @param UserParam|UserParamShape|null $creator
      * @param PhysicalProperties|PhysicalPropertiesShape|null $physicalProperties
-     * @param list<Satellite|SatelliteShape>|null $satellites
+     * @param list<SatelliteParam|SatelliteParamShape>|null $satellites
      * @param list<string>|null $tags
      */
     public static function with(
         string $name,
         Type|string $type,
         ?array $atmosphere = null,
-        User|array|null $creator = null,
+        UserParam|array|null $creator = null,
         ?string $description = null,
         ?\DateTimeInterface $discoveredAt = null,
         ?string $failureCallbackURL = null,
@@ -210,9 +210,9 @@ final class PlanetUpdateParams implements BaseModel
     /**
      * A user.
      *
-     * @param User|UserShape $creator
+     * @param UserParam|UserParamShape $creator
      */
-    public function withCreator(User|array $creator): self
+    public function withCreator(UserParam|array $creator): self
     {
         $self = clone $this;
         $self['creator'] = $creator;
@@ -278,7 +278,7 @@ final class PlanetUpdateParams implements BaseModel
     }
 
     /**
-     * @param list<Satellite|SatelliteShape> $satellites
+     * @param list<SatelliteParam|SatelliteParamShape> $satellites
      */
     public function withSatellites(array $satellites): self
     {

@@ -2,37 +2,37 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Services;
+namespace ScalarBw0gpDevPythonPypiTest\Services;
 
-use ScalarBw0gpDevTypescriptTest\Authentication\User;
-use ScalarBw0gpDevTypescriptTest\Client;
-use ScalarBw0gpDevTypescriptTest\Core\Contracts\BaseResponse;
-use ScalarBw0gpDevTypescriptTest\Core\Exceptions\APIException;
-use ScalarBw0gpDevTypescriptTest\Core\FileParam;
-use ScalarBw0gpDevTypescriptTest\Planets\Planet;
-use ScalarBw0gpDevTypescriptTest\Planets\PlanetCreateParams;
-use ScalarBw0gpDevTypescriptTest\Planets\PlanetCreateParams\Atmosphere;
-use ScalarBw0gpDevTypescriptTest\Planets\PlanetCreateParams\PhysicalProperties;
-use ScalarBw0gpDevTypescriptTest\Planets\PlanetCreateParams\Type;
-use ScalarBw0gpDevTypescriptTest\Planets\PlanetListParams;
-use ScalarBw0gpDevTypescriptTest\Planets\PlanetListResponse;
-use ScalarBw0gpDevTypescriptTest\Planets\PlanetUpdateParams;
-use ScalarBw0gpDevTypescriptTest\Planets\PlanetUploadImageParams;
-use ScalarBw0gpDevTypescriptTest\Planets\PlanetUploadImageResponse;
-use ScalarBw0gpDevTypescriptTest\Planets\Satellite;
-use ScalarBw0gpDevTypescriptTest\RequestOptions;
-use ScalarBw0gpDevTypescriptTest\ServiceContracts\PlanetsRawContract;
+use ScalarBw0gpDevPythonPypiTest\Authentication\UserParam;
+use ScalarBw0gpDevPythonPypiTest\Client;
+use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseResponse;
+use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\APIException;
+use ScalarBw0gpDevPythonPypiTest\Core\FileParam;
+use ScalarBw0gpDevPythonPypiTest\Planets\Planet;
+use ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams;
+use ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\Atmosphere;
+use ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\PhysicalProperties;
+use ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\Type;
+use ScalarBw0gpDevPythonPypiTest\Planets\PlanetListParams;
+use ScalarBw0gpDevPythonPypiTest\Planets\PlanetListResponse;
+use ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams;
+use ScalarBw0gpDevPythonPypiTest\Planets\PlanetUploadImageParams;
+use ScalarBw0gpDevPythonPypiTest\Planets\PlanetUploadImageResponse;
+use ScalarBw0gpDevPythonPypiTest\Planets\SatelliteParam;
+use ScalarBw0gpDevPythonPypiTest\RequestOptions;
+use ScalarBw0gpDevPythonPypiTest\ServiceContracts\PlanetsRawContract;
 
 /**
  * Everything about planets.
  *
- * @phpstan-import-type AtmosphereShape from \ScalarBw0gpDevTypescriptTest\Planets\PlanetCreateParams\Atmosphere
- * @phpstan-import-type UserShape from \ScalarBw0gpDevTypescriptTest\Authentication\User
- * @phpstan-import-type PhysicalPropertiesShape from \ScalarBw0gpDevTypescriptTest\Planets\PlanetCreateParams\PhysicalProperties
- * @phpstan-import-type SatelliteShape from \ScalarBw0gpDevTypescriptTest\Planets\Satellite
- * @phpstan-import-type AtmosphereShape from \ScalarBw0gpDevTypescriptTest\Planets\PlanetUpdateParams\Atmosphere as AtmosphereShape1
- * @phpstan-import-type PhysicalPropertiesShape from \ScalarBw0gpDevTypescriptTest\Planets\PlanetUpdateParams\PhysicalProperties as PhysicalPropertiesShape1
- * @phpstan-import-type RequestOpts from \ScalarBw0gpDevTypescriptTest\RequestOptions
+ * @phpstan-import-type AtmosphereShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\Atmosphere
+ * @phpstan-import-type UserParamShape from \ScalarBw0gpDevPythonPypiTest\Authentication\UserParam
+ * @phpstan-import-type PhysicalPropertiesShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\PhysicalProperties
+ * @phpstan-import-type SatelliteParamShape from \ScalarBw0gpDevPythonPypiTest\Planets\SatelliteParam
+ * @phpstan-import-type AtmosphereShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Atmosphere as AtmosphereShape1
+ * @phpstan-import-type PhysicalPropertiesShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\PhysicalProperties as PhysicalPropertiesShape1
+ * @phpstan-import-type RequestOpts from \ScalarBw0gpDevPythonPypiTest\RequestOptions
  */
 final class PlanetsRawService implements PlanetsRawContract
 {
@@ -53,14 +53,14 @@ final class PlanetsRawService implements PlanetsRawContract
      *   name: string,
      *   type: Type|value-of<Type>,
      *   atmosphere?: list<Atmosphere|AtmosphereShape>,
-     *   creator?: User|UserShape,
+     *   creator?: UserParam|UserParamShape,
      *   description?: string|null,
      *   discoveredAt?: \DateTimeInterface,
      *   failureCallbackURL?: string,
      *   habitabilityIndex?: float,
      *   image?: string|null,
      *   physicalProperties?: PhysicalProperties|PhysicalPropertiesShape,
-     *   satellites?: list<Satellite|SatelliteShape>,
+     *   satellites?: list<SatelliteParam|SatelliteParamShape>,
      *   successCallbackURL?: string,
      *   tags?: list<string>,
      * }|PlanetCreateParams $params
@@ -122,16 +122,16 @@ final class PlanetsRawService implements PlanetsRawContract
      * @param int $planetID The ID of the planet to get
      * @param array{
      *   name: string,
-     *   type: \ScalarBw0gpDevTypescriptTest\Planets\PlanetUpdateParams\Type|value-of<\ScalarBw0gpDevTypescriptTest\Planets\PlanetUpdateParams\Type>,
-     *   atmosphere?: list<\ScalarBw0gpDevTypescriptTest\Planets\PlanetUpdateParams\Atmosphere|AtmosphereShape1>,
-     *   creator?: User|UserShape,
+     *   type: \ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Type|value-of<\ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Type>,
+     *   atmosphere?: list<\ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Atmosphere|AtmosphereShape1>,
+     *   creator?: UserParam|UserParamShape,
      *   description?: string|null,
      *   discoveredAt?: \DateTimeInterface,
      *   failureCallbackURL?: string,
      *   habitabilityIndex?: float,
      *   image?: string|null,
-     *   physicalProperties?: \ScalarBw0gpDevTypescriptTest\Planets\PlanetUpdateParams\PhysicalProperties|PhysicalPropertiesShape1,
-     *   satellites?: list<Satellite|SatelliteShape>,
+     *   physicalProperties?: \ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\PhysicalProperties|PhysicalPropertiesShape1,
+     *   satellites?: list<SatelliteParam|SatelliteParamShape>,
      *   successCallbackURL?: string,
      *   tags?: list<string>,
      * }|PlanetUpdateParams $params
@@ -212,6 +212,7 @@ final class PlanetsRawService implements PlanetsRawContract
         return $this->client->request(
             method: 'delete',
             path: ['planets/%1$s', $planetID],
+            headers: ['Accept' => '*/*'],
             options: $requestOptions,
             convert: null,
         );

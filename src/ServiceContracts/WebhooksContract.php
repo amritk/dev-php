@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\ServiceContracts;
+namespace ScalarBw0gpDevPythonPypiTest\ServiceContracts;
 
-use ScalarBw0gpDevTypescriptTest\Core\Exceptions\WebhookException;
-use ScalarBw0gpDevTypescriptTest\Webhooks\NewPlanetWebhookEvent;
+use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\WebhookException;
+use ScalarBw0gpDevPythonPypiTest\Webhooks\NewPlanetWebhookEvent;
 
 interface WebhooksContract
 {
@@ -14,7 +14,7 @@ interface WebhooksContract
      *
      * Unwraps a webhook event from its JSON representation.
      *
-     * Passing `$headers` verifies the Standard Webhooks signature first; omitting them skips the check.
+     * Verifies the Standard Webhooks signature first whenever a secret is available (`$secret`, or the client's), and then requires `$headers`; use `parseUnsafe()` for a payload already verified.
      *
      * @param array<string,string|list<string>>|null $headers
      *
@@ -25,4 +25,32 @@ interface WebhooksContract
         ?array $headers = null,
         ?string $secret = null,
     ): NewPlanetWebhookEvent;
+
+    /**
+     * @api
+     *
+     * Verifies that the payload was signed with the webhook key, throwing when it was not.
+     *
+     * `$secret` defaults to the client's `$webhookSecret`.
+     *
+     * @param array<string,string|list<string>> $headers
+     *
+     * @throws WebhookException
+     */
+    public function verifySignature(
+        string $body,
+        array $headers,
+        ?string $secret = null,
+    ): void;
+
+    /**
+     * @api
+     *
+     * Parses the payload into a typed event without verifying its signature.
+     *
+     * Only use this for a payload whose signature was already verified, or in tests.
+     *
+     * @throws WebhookException
+     */
+    public function parseUnsafe(string $body): NewPlanetWebhookEvent;
 }

@@ -2,43 +2,43 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\CelestialBodies;
+namespace ScalarBw0gpDevPythonPypiTest\CelestialBodies;
 
-use ScalarBw0gpDevTypescriptTest\Authentication\User;
-use ScalarBw0gpDevTypescriptTest\CelestialBodies\CelestialBodyCreateParams\Atmosphere;
-use ScalarBw0gpDevTypescriptTest\CelestialBodies\CelestialBodyCreateParams\Orbit;
-use ScalarBw0gpDevTypescriptTest\CelestialBodies\CelestialBodyCreateParams\PhysicalProperties;
-use ScalarBw0gpDevTypescriptTest\CelestialBodies\CelestialBodyCreateParams\Type;
-use ScalarBw0gpDevTypescriptTest\Core\Attributes\Optional;
-use ScalarBw0gpDevTypescriptTest\Core\Attributes\Required;
-use ScalarBw0gpDevTypescriptTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevTypescriptTest\Core\Concerns\SdkParams;
-use ScalarBw0gpDevTypescriptTest\Core\Contracts\BaseModel;
-use ScalarBw0gpDevTypescriptTest\Planets\Satellite;
+use ScalarBw0gpDevPythonPypiTest\Authentication\UserParam;
+use ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\Atmosphere;
+use ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\Orbit;
+use ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\PhysicalProperties;
+use ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\Type;
+use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Optional;
+use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Required;
+use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
+use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkParams;
+use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
+use ScalarBw0gpDevPythonPypiTest\Planets\SatelliteParam;
 
 /**
  * Create a celestial body.
  *
- * @see ScalarBw0gpDevTypescriptTest\Services\CelestialBodiesService::create()
+ * @see ScalarBw0gpDevPythonPypiTest\Services\CelestialBodiesService::create()
  *
- * @phpstan-import-type AtmosphereShape from \ScalarBw0gpDevTypescriptTest\CelestialBodies\CelestialBodyCreateParams\Atmosphere
- * @phpstan-import-type UserShape from \ScalarBw0gpDevTypescriptTest\Authentication\User
- * @phpstan-import-type PhysicalPropertiesShape from \ScalarBw0gpDevTypescriptTest\CelestialBodies\CelestialBodyCreateParams\PhysicalProperties
- * @phpstan-import-type SatelliteShape from \ScalarBw0gpDevTypescriptTest\Planets\Satellite
- * @phpstan-import-type OrbitShape from \ScalarBw0gpDevTypescriptTest\CelestialBodies\CelestialBodyCreateParams\Orbit
+ * @phpstan-import-type AtmosphereShape from \ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\Atmosphere
+ * @phpstan-import-type UserParamShape from \ScalarBw0gpDevPythonPypiTest\Authentication\UserParam
+ * @phpstan-import-type PhysicalPropertiesShape from \ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\PhysicalProperties
+ * @phpstan-import-type SatelliteParamShape from \ScalarBw0gpDevPythonPypiTest\Planets\SatelliteParam
+ * @phpstan-import-type OrbitShape from \ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\Orbit
  *
  * @phpstan-type CelestialBodyCreateParamsShape = array{
  *   name: string,
  *   type: Type|value-of<Type>,
  *   atmosphere?: list<Atmosphere|AtmosphereShape>|null,
- *   creator?: null|User|UserShape,
+ *   creator?: null|UserParam|UserParamShape,
  *   description?: string|null,
  *   discoveredAt?: \DateTimeInterface|null,
  *   failureCallbackURL?: string|null,
  *   habitabilityIndex?: float|null,
  *   image?: string|null,
  *   physicalProperties?: null|PhysicalProperties|PhysicalPropertiesShape,
- *   satellites?: list<Satellite|SatelliteShape>|null,
+ *   satellites?: list<SatelliteParam|SatelliteParamShape>|null,
  *   successCallbackURL?: string|null,
  *   tags?: list<string>|null,
  *   diameter?: float|null,
@@ -54,7 +54,11 @@ final class CelestialBodyCreateParams implements BaseModel
     #[Required]
     public string $name;
 
-    /** @var value-of<Type> $type */
+    /**
+     * One of `planet`, `terrestrial`, `gas_giant`, `ice_giant`, `dwarf`, `super_earth`, `satellite`, `moon`, `asteroid` or `comet`.
+     *
+     * @var value-of<Type> $type
+     */
     #[Required(enum: Type::class)]
     public string $type;
 
@@ -70,7 +74,7 @@ final class CelestialBodyCreateParams implements BaseModel
      * A user.
      */
     #[Optional]
-    public ?User $creator;
+    public ?UserParam $creator;
 
     #[Optional(nullable: true)]
     public ?string $description;
@@ -96,8 +100,8 @@ final class CelestialBodyCreateParams implements BaseModel
     #[Optional]
     public ?PhysicalProperties $physicalProperties;
 
-    /** @var list<Satellite>|null $satellites */
-    #[Optional(list: Satellite::class)]
+    /** @var list<SatelliteParam>|null $satellites */
+    #[Optional(list: SatelliteParam::class)]
     public ?array $satellites;
 
     /**
@@ -145,9 +149,9 @@ final class CelestialBodyCreateParams implements BaseModel
      *
      * @param Type|value-of<Type> $type
      * @param list<Atmosphere|AtmosphereShape>|null $atmosphere
-     * @param User|UserShape|null $creator
+     * @param UserParam|UserParamShape|null $creator
      * @param PhysicalProperties|PhysicalPropertiesShape|null $physicalProperties
-     * @param list<Satellite|SatelliteShape>|null $satellites
+     * @param list<SatelliteParam|SatelliteParamShape>|null $satellites
      * @param list<string>|null $tags
      * @param Orbit|OrbitShape|null $orbit
      */
@@ -155,7 +159,7 @@ final class CelestialBodyCreateParams implements BaseModel
         string $name,
         Type|string $type,
         ?array $atmosphere = null,
-        User|array|null $creator = null,
+        UserParam|array|null $creator = null,
         ?string $description = null,
         ?\DateTimeInterface $discoveredAt = null,
         ?string $failureCallbackURL = null,
@@ -203,6 +207,8 @@ final class CelestialBodyCreateParams implements BaseModel
     }
 
     /**
+     * One of `planet`, `terrestrial`, `gas_giant`, `ice_giant`, `dwarf`, `super_earth`, `satellite`, `moon`, `asteroid` or `comet`.
+     *
      * @param Type|value-of<Type> $type
      */
     public function withType(Type|string $type): self
@@ -229,9 +235,9 @@ final class CelestialBodyCreateParams implements BaseModel
     /**
      * A user.
      *
-     * @param User|UserShape $creator
+     * @param UserParam|UserParamShape $creator
      */
-    public function withCreator(User|array $creator): self
+    public function withCreator(UserParam|array $creator): self
     {
         $self = clone $this;
         $self['creator'] = $creator;
@@ -297,7 +303,7 @@ final class CelestialBodyCreateParams implements BaseModel
     }
 
     /**
-     * @param list<Satellite|SatelliteShape> $satellites
+     * @param list<SatelliteParam|SatelliteParamShape> $satellites
      */
     public function withSatellites(array $satellites): self
     {

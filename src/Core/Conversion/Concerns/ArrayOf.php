@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Core\Conversion\Concerns;
+namespace ScalarBw0gpDevPythonPypiTest\Core\Conversion\Concerns;
 
-use ScalarBw0gpDevTypescriptTest\Core\Conversion;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\CoerceState;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\Contracts\Converter;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\Contracts\ConverterSource;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\DumpState;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\CoerceState;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\Converter;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\ConverterSource;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\DumpState;
 
 /**
  * @internal
@@ -39,6 +39,15 @@ trait ArrayOf
             if ($this->nullable && is_null($v)) {
                 ++$state->yes;
                 $acc[$k] = null;
+            } elseif (
+                $state->keepsDateTimeStrings
+                && is_string($v)
+                && Conversion::isDateTimeTarget($this->type)
+            ) {
+                // A string the caller put in a list or map of date-times stays that string and is sent
+                // as written, scored as before these items decoded at all; only a response decodes it.
+                ++$state->no;
+                $acc[$k] = $v;
             } else {
                 $acc[$k] = Conversion::coerce(
                     $this->type,

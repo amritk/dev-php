@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Core\Conversion;
+namespace ScalarBw0gpDevPythonPypiTest\Core\Conversion;
 
-use ScalarBw0gpDevTypescriptTest\Core\Contracts\BaseModel;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\Contracts\Converter;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\Contracts\ConverterSource;
+use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\Converter;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\ConverterSource;
 
 /**
  * @internal
@@ -28,10 +28,25 @@ final class UnionOf implements Converter
             return Conversion::coerce($target, value: $value, state: $state);
         }
 
+        // Only while decoding: a string the caller set keeps going through the scoring below, where a
+        // `string` arm holds it as it did before date-time arms decoded at all. The pick counts as the
+        // exact match the `string` arm would have scored, so an enclosing union ranks it as before.
+        if (
+            !$state->keepsDateTimeStrings
+            && !is_null($target = $this->dateTimeVariant(value: $value))
+        ) {
+            ++$state->yes;
+
+            return Conversion::coerce($target, value: $value);
+        }
+
         $alternatives = [];
         foreach ($this->variants as $_ => $variant) {
             ++$state->branched;
-            $newState = new CoerceState();
+            // A value the caller set is scored as one inside each arm too; the arms read wire names, as
+            // they always have.
+            $newState =
+                new CoerceState(keepsDateTimeStrings: $state->keepsDateTimeStrings);
 
             $coerced = Conversion::coerce(
                 $variant,
@@ -131,6 +146,70 @@ final class UnionOf implements Converter
         return $best;
     }
 
+    /**
+     * The date-time arm a strict RFC 3339 / ISO 8601 string decodes through, if the union has one.
+     *
+     * A `string` arm matches the same value exactly, so scoring alone would let whichever arm the
+     * spec lists first win; checking the date-time arm up front decodes the value to a
+     * `\DateTimeInterface` whatever the arm order. Any other string falls through to the scoring
+     * below, where the `string` arm keeps it.
+     */
+    private function dateTimeVariant(mixed $value): ?string
+    {
+        if (!is_string($value) || is_null(Conversion::parseTimestamp($value))) {
+            return null;
+        }
+
+        foreach ($this->variants as $variant) {
+            if (Conversion::isDateTimeTarget($variant)) {
+                return $variant;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * The key an array shape spells the discriminator under, or null when it carries none.
+     *
+     * A decoded response uses the wire name; an array shape a caller builds by hand is keyed by
+     * property name, which differs for a discriminator like `movement_kind` (`movementKind`). The
+     * property name is the one an arm's model declares for that wire name.
+     *
+     * @param array<array-key, mixed> $value
+     */
+    private function discriminatorKey(array $value): ?string
+    {
+        if (array_key_exists($this->discriminator, array: $value)) {
+            return $this->discriminator;
+        }
+
+        foreach ($this->variants as $variant) {
+            if (
+                !is_string($variant)
+                || !is_a($variant, class: BaseModel::class, allow_string: true)
+            ) {
+                continue;
+            }
+
+            $converter = $variant::converter();
+            if (!$converter instanceof ModelOf) {
+                continue;
+            }
+
+            foreach ($converter->properties as $name => $info) {
+                if (
+                    $info->apiName === $this->discriminator
+                    && array_key_exists($name, array: $value)
+                ) {
+                    return $name;
+                }
+            }
+        }
+
+        return null;
+    }
+
     private function resolveVariant(mixed $value): Converter|ConverterSource|string|null
     {
         if ($value instanceof BaseModel) {
@@ -140,9 +219,14 @@ final class UnionOf implements Converter
         if (
             null !== $this->discriminator
             && is_array($value)
-            && array_key_exists($this->discriminator, array: $value)
+            && !is_null($key = $this->discriminatorKey(value: $value))
         ) {
-            $discriminator = $value[$this->discriminator];
+            $discriminator = $value[$key];
+            // A caller building the array shape by hand may pass the discriminator as the generated
+            // enum's case rather than its wire string; both name the same arm.
+            if ($discriminator instanceof \BackedEnum) {
+                $discriminator = $discriminator->value;
+            }
             if (!is_string($discriminator)) {
                 return null;
             }

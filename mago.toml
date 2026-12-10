@@ -1,3 +1,5 @@
+php-version = "8.2"
+
 [formatter]
 print-width = 80
 tab-width = 4
