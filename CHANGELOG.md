@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.3.0-beta.2](https://github.com/amritk/dev-php/compare/v0.3.0-beta.1...v0.3.0-beta.2) (2026-12-10)
+
+
+### Chores
+
+* **api:** update SDK repository content ([38dda5b](https://github.com/amritk/dev-php/commit/38dda5b1b134768c7942aef3cab58b6536789b90))
+* **api:** update SDK repository content ([342e2f7](https://github.com/amritk/dev-php/commit/342e2f76696cfb2004d19325082f4baaded60c93))
+* **api:** update SDK repository content ([8d12f64](https://github.com/amritk/dev-php/commit/8d12f648ab24dcf66fcd9fb7706015406fb8c601))
+* **api:** update SDK repository content ([8e8c8ee](https://github.com/amritk/dev-php/commit/8e8c8eeebb2190426bceb51351e718713547c403))
+* **api:** update SDK repository content ([de23bd2](https://github.com/amritk/dev-php/commit/de23bd2b6750d8c2cc6e390c93696be164af2789))
+* **api:** update SDK repository content ([ec38640](https://github.com/amritk/dev-php/commit/ec3864078b089313784c56e5b31013050c46c827))
+* **api:** update SDK repository content ([d602447](https://github.com/amritk/dev-php/commit/d60244788cefb3c591a7fda2e6c4052ab0a9cb54))
+* **api:** update SDK repository content ([b8900c9](https://github.com/amritk/dev-php/commit/b8900c9eacb683f973d1ab14b69da62f8b1d376a))
+* **api:** update SDK repository content ([4054478](https://github.com/amritk/dev-php/commit/40544784a3d08dd49c74c281aaddff661ab5fc72))
+* **api:** update SDK repository content ([28535de](https://github.com/amritk/dev-php/commit/28535dea5386139e7440826f5ae4cb2db7c33437))
+* **api:** update SDK repository content ([2d852b7](https://github.com/amritk/dev-php/commit/2d852b7eec42aa376b6293a4b32f5c0eb262cc15))
+
 ## [0.3.0-beta.1](https://github.com/amritk/dev-php/compare/v0.3.0-beta...v0.3.0-beta.1) (2026-12-10)
 
 
