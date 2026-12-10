@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Core\Concerns;
+namespace ScalarBw0gpDevPythonPypiTest\Core\Concerns;
 
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamInterface;
@@ -10,6 +10,22 @@ use Psr\Http\Message\StreamInterface;
 trait ResponseProxy
 {
     private ResponseInterface $response;
+
+    /**
+     * What `var_dump()` and `print_r()` show for a response. Both print private properties all the
+     * way down, and a response keeps the request as it was sent (and a raw response the client and
+     * its options too), so without this a printed response would show the credential headers or
+     * query the API is authenticated with.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return [
+            'statusCode' => $this->response->getStatusCode(),
+            'requestID' => $this->getRequestID(),
+        ];
+    }
 
     public function getProtocolVersion(): string
     {

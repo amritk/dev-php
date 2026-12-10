@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Core\Contracts;
+namespace ScalarBw0gpDevPythonPypiTest\Core\Contracts;
 
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\Contracts\ConverterSource;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\ConverterSource;
 
 /**
  * @internal

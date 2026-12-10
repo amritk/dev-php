@@ -11,7 +11,7 @@
       "src/Version.php"
     ],
     "psr-4": {
-      "ScalarBw0gpDevTypescriptTest\\": "src/"
+      "ScalarBw0gpDevPythonPypiTest\\": "src/"
     }
   },
   "autoload-dev": {
@@ -24,20 +24,30 @@
       "php-http/discovery": false
     },
     "platform": {
-      "php": "8.1"
+      "php": "8.2"
     },
     "preferred-install": "dist",
     "sort-packages": true
   },
   "description": "The Scalar Galaxy is an example OpenAPI document to test OpenAPI tools and libraries. It's a fictional universe with fictional planets and fictional data. Get all the data for all planets.",
-  "name": "acme/dev-php-test",
+  "homepage": "https://github.com/amritk/dev-php",
+  "name": "scalar-bw0gp/dev-python-pypi-test",
   "require": {
-    "php": ">=8.1",
+    "php": "^8.2",
     "php-http/discovery": "^1",
     "psr/http-client": "^1",
     "psr/http-client-implementation": "^1",
     "psr/http-factory-implementation": "^1",
-    "psr/http-message": "^1|^2",
-    "standard-webhooks/standard-webhooks": "^1"
+    "psr/http-message": "^1|^2"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.5"
+  },
+  "suggest": {
+    "psr/log": "Send the request log to a PSR-3 logger through the `logger` request option."
+  },
+  "support": {
+    "issues": "https://github.com/amritk/dev-php/issues",
+    "source": "https://github.com/amritk/dev-php"
   }
 }

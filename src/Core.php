@@ -2,4 +2,4 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Core;
+namespace ScalarBw0gpDevPythonPypiTest\Core;

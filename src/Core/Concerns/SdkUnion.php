@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Core\Concerns;
+namespace ScalarBw0gpDevPythonPypiTest\Core\Concerns;
 
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\Contracts\Converter;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\Contracts\ConverterSource;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\UnionOf;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\Converter;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\ConverterSource;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\UnionOf;
 
 /**
  * @internal

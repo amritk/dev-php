@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Core\Concerns;
+namespace ScalarBw0gpDevPythonPypiTest\Core\Concerns;
 
-use ScalarBw0gpDevTypescriptTest\Core\Conversion;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\DumpState;
-use ScalarBw0gpDevTypescriptTest\RequestOptions;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\DumpState;
+use ScalarBw0gpDevPythonPypiTest\RequestOptions;
 
 /**
  * @internal
@@ -32,8 +32,11 @@ trait SdkParams
         // @phpstan-ignore-next-line argument.type
         $opts = RequestOptions::parse($options);
 
+        // A body that cannot be replayed is sent once. Through `withMaxRetries` so the zero is
+        // recorded as chosen and is not dropped as an untouched default when the client layers its
+        // own options underneath.
         if (!$state->canRetry) {
-            $opts->maxRetries = 0;
+            $opts = $opts->withMaxRetries(0);
         }
 
         // @phpstan-ignore-next-line return.type

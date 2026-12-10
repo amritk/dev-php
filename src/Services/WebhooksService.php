@@ -2,17 +2,16 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Services;
+namespace ScalarBw0gpDevPythonPypiTest\Services;
 
-use ScalarBw0gpDevTypescriptTest\Client;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion;
-use ScalarBw0gpDevTypescriptTest\Core\Exceptions\WebhookException;
-use ScalarBw0gpDevTypescriptTest\Core\Util;
-use ScalarBw0gpDevTypescriptTest\ServiceContracts\WebhooksContract;
-use ScalarBw0gpDevTypescriptTest\Webhooks\NewPlanetWebhookEvent;
-use ScalarBw0gpDevTypescriptTest\Webhooks\UnwrapWebhookEvent;
-use StandardWebhooks\Exception\WebhookVerificationException;
-use StandardWebhooks\Webhook;
+use ScalarBw0gpDevPythonPypiTest\Client;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion;
+use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\WebhookException;
+use ScalarBw0gpDevPythonPypiTest\Core\Util;
+use ScalarBw0gpDevPythonPypiTest\Core\WebhookVerifier;
+use ScalarBw0gpDevPythonPypiTest\ServiceContracts\WebhooksContract;
+use ScalarBw0gpDevPythonPypiTest\Webhooks\NewPlanetWebhookEvent;
+use ScalarBw0gpDevPythonPypiTest\Webhooks\UnwrapWebhookEvent;
 
 final class WebhooksService implements WebhooksContract
 {
@@ -35,7 +34,7 @@ final class WebhooksService implements WebhooksContract
      *
      * Unwraps a webhook event from its JSON representation.
      *
-     * Passing `$headers` verifies the Standard Webhooks signature first; omitting them skips the check.
+     * Verifies the Standard Webhooks signature first whenever a secret is available (`$secret`, or the client's), and then requires `$headers`; use `parseUnsafe()` for a payload already verified.
      *
      * @param array<string,string|list<string>>|null $headers
      *
@@ -44,26 +43,44 @@ final class WebhooksService implements WebhooksContract
     public function unwrap(
         string $body,
         ?array $headers = null,
+        #[\SensitiveParameter]
         ?string $secret = null,
     ): NewPlanetWebhookEvent {
-        if (!is_null($headers)) {
-            $secret = $secret ?? ($this->client->webhookSecret ?: null);
+        $secret = ($secret ?? '') !== ''
+            ? $secret
+            : ($this->client->webhookSecret ?: null);
+        if (!is_null($headers) || !is_null($secret)) {
+            if (is_null($headers)) {
+                throw new WebhookException(
+                    'Webhook headers must not be null in order to unwrap',
+                );
+            }
             if (is_null($secret)) {
                 throw new WebhookException(
                     'Webhook key must not be null in order to unwrap',
                 );
             }
+            $signingKey = base64_decode(
+                str_starts_with($secret, 'whsec_')
+                    ? substr($secret, 6)
+                    : $secret,
+                true,
+            );
+            if ($signingKey === false || $signingKey === '') {
+                throw new WebhookException(
+                    'Webhook key must be a non-empty base64 secret in order to unwrap',
+                );
+            }
 
             try {
-                $flatHeaders = array_map(
+                $flatHeaders = array_change_key_case(array_map(
                     fn(string|array $v): string => is_array($v)
                         ? $v[0] ?? ''
                         : $v,
                     $headers,
-                );
-                $webhook = new Webhook($secret);
-                $webhook->verify($body, $flatHeaders);
-            } catch (WebhookVerificationException $e) {
+                ), CASE_LOWER);
+                WebhookVerifier::verify($secret, $body, $flatHeaders);
+            } catch (WebhookException $e) {
                 throw new WebhookException(
                     'Could not verify webhook event signature',
                     previous: $e,
@@ -71,6 +88,82 @@ final class WebhooksService implements WebhooksContract
             }
         }
 
+        try {
+            $decoded = Util::decodeJson($body);
+
+            // @phpstan-ignore return.type
+            return Conversion::coerce(
+                UnwrapWebhookEvent::class,
+                value: $decoded,
+            );
+        } catch (\Throwable $e) {
+            throw new WebhookException(
+                'Error parsing webhook body',
+                previous: $e,
+            );
+        }
+    }
+
+    /**
+     * @api
+     *
+     * Verifies that the payload was signed with the webhook key, throwing when it was not.
+     *
+     * `$secret` defaults to the client's `$webhookSecret`.
+     *
+     * @param array<string,string|list<string>> $headers
+     *
+     * @throws WebhookException
+     */
+    public function verifySignature(
+        string $body,
+        array $headers,
+        #[\SensitiveParameter]
+        ?string $secret = null,
+    ): void {
+        $secret = ($secret ?? '') !== ''
+            ? $secret
+            : ($this->client->webhookSecret ?: null);
+        if (is_null($secret)) {
+            throw new WebhookException(
+                'Webhook key must not be null in order to verify a signature',
+            );
+        }
+        $signingKey = base64_decode(
+            str_starts_with($secret, 'whsec_') ? substr($secret, 6) : $secret,
+            true,
+        );
+        if ($signingKey === false || $signingKey === '') {
+            throw new WebhookException(
+                'Webhook key must be a non-empty base64 secret in order to verify a signature',
+            );
+        }
+
+        try {
+            $flatHeaders = array_change_key_case(array_map(
+                fn(string|array $v): string => is_array($v) ? $v[0] ?? '' : $v,
+                $headers,
+            ), CASE_LOWER);
+            WebhookVerifier::verify($secret, $body, $flatHeaders);
+        } catch (WebhookException $e) {
+            throw new WebhookException(
+                'Could not verify webhook event signature',
+                previous: $e,
+            );
+        }
+    }
+
+    /**
+     * @api
+     *
+     * Parses the payload into a typed event without verifying its signature.
+     *
+     * Only use this for a payload whose signature was already verified, or in tests.
+     *
+     * @throws WebhookException
+     */
+    public function parseUnsafe(string $body): NewPlanetWebhookEvent
+    {
         try {
             $decoded = Util::decodeJson($body);
 

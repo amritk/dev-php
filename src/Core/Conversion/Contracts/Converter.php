@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Core\Conversion\Contracts;
+namespace ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts;
 
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\CoerceState;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\DumpState;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\CoerceState;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\DumpState;
 
 /**
  * @internal

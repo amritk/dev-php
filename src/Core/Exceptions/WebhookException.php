@@ -1,9 +1,9 @@
 <?php
 
-namespace ScalarBw0gpDevTypescriptTest\Core\Exceptions;
+namespace ScalarBw0gpDevPythonPypiTest\Core\Exceptions;
 
-class WebhookException extends ScalarBw0gpDevTypescriptTestException
+class WebhookException extends ScalarBw0gpDevPythonPypiTestException
 {
     /** @var string */
-    protected const DESC = 'ScalarBw0gpDevTypescriptTest Webhook Exception';
+    protected const DESC = 'ScalarBw0gpDevPythonPypiTest Webhook Exception';
 }

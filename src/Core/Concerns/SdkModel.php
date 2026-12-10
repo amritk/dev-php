@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Core\Concerns;
+namespace ScalarBw0gpDevPythonPypiTest\Core\Concerns;
 
-use ScalarBw0gpDevTypescriptTest\Core\Contracts\BaseModel;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\CoerceState;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\Contracts\Converter;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\ModelOf;
-use ScalarBw0gpDevTypescriptTest\Core\Util;
+use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\CoerceState;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\Converter;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\ModelOf;
+use ScalarBw0gpDevPythonPypiTest\Core\Util;
 
 /**
  * @internal
@@ -50,6 +50,33 @@ trait SdkModel
             // @phpstan-ignore-next-line argument.type
             $this->offsetSet($key, value: $value);
         }
+    }
+
+    /**
+     * Like {@link __unserialize()}, but for a raw API payload, whose keys are the API's property names
+     * rather than the PHP property names.
+     *
+     * The payload is decoded the way a response body is, so a key is renamed to its property's name
+     * at every depth: in this model and in every nested model, list and union it holds. A key no
+     * property is sent under is kept as an undocumented member. The decoded members are then filed
+     * the way `__unserialize` files them.
+     *
+     * @param array<string, mixed> $data
+     */
+    public function unserializeFromApiPayload(array $data): void
+    {
+        // Name translation is on by default: this is the state a response decode starts from.
+        $decoded = Conversion::coerce(
+            static::converter(),
+            value: $data,
+            state: new CoerceState(),
+        );
+
+        // A payload the converter does not read as this model (a list keyed `0`, `1`, … that names no
+        // property) comes back as it was, and is filed as given, like `__unserialize` would.
+        $this->__unserialize(
+            $decoded instanceof BaseModel ? $decoded->toProperties() : $data,
+        );
     }
 
     /**
@@ -95,7 +122,7 @@ trait SdkModel
             );
         }
 
-        // An optional property which was unset to be omitted from serialized is being accessed.
+        // A property which was unset because its value was omitted is being accessed.
         // Return null to match user's expectations.
         // @phpstan-ignore-next-line return.type
         return null;
@@ -108,8 +135,10 @@ trait SdkModel
      */
     public function toProperties(): array
     {
+        // `array_replace` rather than a spread: spreading renumbers integer keys, so an undocumented
+        // `"42"` member would serialize as `0`.
         // @phpstan-ignore-next-line return.type
-        return [...Util::get_object_vars($this), ...$this->_data];
+        return array_replace(Util::get_object_vars($this), $this->_data);
     }
 
     /**
@@ -119,10 +148,7 @@ trait SdkModel
      */
     public function offsetExists(mixed $offset): bool
     {
-        // @phpstan-ignore-next-line function.alreadyNarrowedType
-        if (!is_string($offset)) {
-            throw new \InvalidArgumentException();
-        }
+        $offset = self::offsetKey($offset);
 
         if (array_key_exists($offset, array: $this->_data)) {
             return true;
@@ -148,10 +174,7 @@ trait SdkModel
      */
     public function &offsetGet(mixed $offset): mixed
     {
-        // @phpstan-ignore-next-line function.alreadyNarrowedType
-        if (!is_string($offset)) {
-            throw new \InvalidArgumentException();
-        }
+        $offset = self::offsetKey($offset);
 
         // @phpstan-ignore-next-line function.alreadyNarrowedType
         if (!$this->offsetExists($offset)) {
@@ -175,23 +198,28 @@ trait SdkModel
      */
     public function offsetSet(mixed $offset, mixed $value): void
     {
-        // @phpstan-ignore-next-line function.alreadyNarrowedType
-        if (!is_string($offset)) {
-            throw new \InvalidArgumentException();
-        }
+        $offset = self::offsetKey($offset);
 
         $type = array_key_exists($offset, array: self::$converter->properties)
             ? self::$converter->properties[$offset]->type
             : 'mixed';
 
+        // A value the caller sets: through a builder, array access, `fromArray` or `__unserialize`. A
+        // response decode lands here too, as `ModelOf::from` files the members it decoded; coercing
+        // them again as caller values leaves each one as the decode left it.
         $coerced = Conversion::coerce(
             $type,
             value: $value,
-            state: new CoerceState(translateNames: false),
+            state: new CoerceState(
+                translateNames: false,
+                keepsDateTimeStrings: true,
+            ),
         );
 
-        // @phpstan-ignore-next-line function.alreadyNarrowedType
-        if (property_exists($this, property: $offset)) {
+        // Keyed on the declared properties, not `property_exists`, which also matches this trait's own
+        // `$_data` and `$converter`: a payload member named `_data` would otherwise be assigned over the
+        // undocumented-member store, and the store unset when the assignment fails.
+        if (array_key_exists($offset, array: self::$converter->properties)) {
             try {
                 // @phpstan-ignore-next-line assign.propertyType
                 $this->{$offset} = $coerced;
@@ -215,13 +243,10 @@ trait SdkModel
      */
     public function offsetUnset(mixed $offset): void
     {
-        // @phpstan-ignore-next-line function.alreadyNarrowedType
-        if (!is_string($offset)) {
-            throw new \InvalidArgumentException();
-        }
+        $offset = self::offsetKey($offset);
 
-        // @phpstan-ignore-next-line function.alreadyNarrowedType
-        if (property_exists($this, property: $offset)) {
+        // Declared properties only, as in `offsetSet`: unsetting `_data` would drop the member store.
+        if (array_key_exists($offset, array: self::$converter->properties)) {
             unset($this->{$offset});
         }
 
@@ -231,12 +256,16 @@ trait SdkModel
     /**
      * @internal
      *
-     * @return array<string, mixed>
+     * Dumps the instance itself rather than its serialized array, so `ModelOf::dump` sees a model at
+     * every depth: a model whose members are keyed `0`, `1`, … is then written as a JSON object, not
+     * a list, and an empty one as `{}`.
+     *
+     * @return array<string, mixed>|\stdClass
      */
-    public function jsonSerialize(): array
+    public function jsonSerialize(): array|\stdClass
     {
-        // @phpstan-ignore-next-line argument.type
-        return Conversion::dump(self::converter(), value: $this->__serialize());
+        // @phpstan-ignore-next-line return.type
+        return Conversion::dump(self::converter(), value: $this);
     }
 
     /**
@@ -260,6 +289,28 @@ trait SdkModel
         $class = new \ReflectionClass(static::class);
 
         return self::$converter = new ModelOf($class);
+    }
+
+    /**
+     * @internal
+     *
+     * Normalizes an array-access key to the string the model stores it under.
+     *
+     * PHP turns a canonical integer string into an integer array key, so a body that `json_decode`
+     * built from `{"42": …}` hands `__unserialize` the key `42`, not `"42"`. Such a key is spelled
+     * back as the string the wire carried rather than refused, which would fail the whole decode.
+     */
+    private static function offsetKey(mixed $offset): string
+    {
+        if (is_int($offset)) {
+            return (string) $offset;
+        }
+
+        if (!is_string($offset)) {
+            throw new \InvalidArgumentException();
+        }
+
+        return $offset;
     }
 
     /**

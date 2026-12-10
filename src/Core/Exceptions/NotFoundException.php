@@ -1,9 +1,9 @@
 <?php
 
-namespace ScalarBw0gpDevTypescriptTest\Core\Exceptions;
+namespace ScalarBw0gpDevPythonPypiTest\Core\Exceptions;
 
 class NotFoundException extends APIStatusException
 {
     /** @var string */
-    protected const DESC = 'ScalarBw0gpDevTypescriptTest Not Found Exception';
+    protected const DESC = 'ScalarBw0gpDevPythonPypiTest Not Found Exception';
 }

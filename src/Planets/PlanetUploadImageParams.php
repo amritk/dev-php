@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Planets;
+namespace ScalarBw0gpDevPythonPypiTest\Planets;
 
-use ScalarBw0gpDevTypescriptTest\Core\Attributes\Optional;
-use ScalarBw0gpDevTypescriptTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevTypescriptTest\Core\Concerns\SdkParams;
-use ScalarBw0gpDevTypescriptTest\Core\Contracts\BaseModel;
-use ScalarBw0gpDevTypescriptTest\Core\FileParam;
+use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Optional;
+use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
+use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkParams;
+use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
+use ScalarBw0gpDevPythonPypiTest\Core\FileParam;
 
 /**
  * Got a crazy good photo of a planet? Share it with the world!
  *
- * @see ScalarBw0gpDevTypescriptTest\Services\PlanetsService::uploadImage()
+ * @see ScalarBw0gpDevPythonPypiTest\Services\PlanetsService::uploadImage()
  *
  * @phpstan-type PlanetUploadImageParamsShape = array{
  *   image?: string|null|FileParam
