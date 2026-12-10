@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Services;
+namespace AmritkDevPhp\Services;
 
-use ScalarBw0gpDevPythonPypiTest\Client;
-use ScalarBw0gpDevPythonPypiTest\ServiceContracts\WebhooksRawContract;
+use AmritkDevPhp\Client;
+use AmritkDevPhp\ServiceContracts\WebhooksRawContract;
 
 final class WebhooksRawService implements WebhooksRawContract
 {

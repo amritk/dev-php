@@ -6,7 +6,7 @@ declare(strict_types=1);
 
 namespace Tests\Services;
 
-use ScalarBw0gpDevPythonPypiTest\Client;
+use AmritkDevPhp\Client;
 use Tests\SmokeTestCase;
 
 /** Smoke tests for one service; see tests/SmokeTestCase.php for how to run them. */

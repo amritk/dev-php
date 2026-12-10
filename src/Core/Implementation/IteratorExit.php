@@ -1,5 +1,5 @@
 <?php
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Implementation;
+namespace AmritkDevPhp\Core\Implementation;
 
 class IteratorExit extends \Error {}

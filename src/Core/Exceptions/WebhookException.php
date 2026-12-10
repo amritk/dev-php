@@ -1,9 +1,9 @@
 <?php
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Exceptions;
+namespace AmritkDevPhp\Core\Exceptions;
 
-class WebhookException extends ScalarBw0gpDevPythonPypiTestException
+class WebhookException extends AmritkDevPhpException
 {
     /** @var string */
-    protected const DESC = 'ScalarBw0gpDevPythonPypiTest Webhook Exception';
+    protected const DESC = 'AmritkDevPhp Webhook Exception';
 }

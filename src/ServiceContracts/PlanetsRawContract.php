@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\ServiceContracts;
+namespace AmritkDevPhp\ServiceContracts;
 
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseResponse;
-use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\APIException;
-use ScalarBw0gpDevPythonPypiTest\Planets\Planet;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetListParams;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetListResponse;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetUploadImageParams;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetUploadImageResponse;
-use ScalarBw0gpDevPythonPypiTest\RequestOptions;
+use AmritkDevPhp\Core\Contracts\BaseResponse;
+use AmritkDevPhp\Core\Exceptions\APIException;
+use AmritkDevPhp\Planets\Planet;
+use AmritkDevPhp\Planets\PlanetCreateParams;
+use AmritkDevPhp\Planets\PlanetListParams;
+use AmritkDevPhp\Planets\PlanetListResponse;
+use AmritkDevPhp\Planets\PlanetUpdateParams;
+use AmritkDevPhp\Planets\PlanetUploadImageParams;
+use AmritkDevPhp\Planets\PlanetUploadImageResponse;
+use AmritkDevPhp\RequestOptions;
 
 /**
- * @phpstan-import-type RequestOpts from \ScalarBw0gpDevPythonPypiTest\RequestOptions
+ * @phpstan-import-type RequestOpts from \AmritkDevPhp\RequestOptions
  */
 interface PlanetsRawContract
 {

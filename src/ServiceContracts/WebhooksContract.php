@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\ServiceContracts;
+namespace AmritkDevPhp\ServiceContracts;
 
-use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\WebhookException;
-use ScalarBw0gpDevPythonPypiTest\Webhooks\NewPlanetWebhookEvent;
+use AmritkDevPhp\Core\Exceptions\WebhookException;
+use AmritkDevPhp\Webhooks\NewPlanetWebhookEvent;
 
 interface WebhooksContract
 {

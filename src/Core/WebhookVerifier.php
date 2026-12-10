@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Core;
+namespace AmritkDevPhp\Core;
 
-use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\WebhookException;
+use AmritkDevPhp\Core\Exceptions\WebhookException;
 
 /**
  * Verifies a Standard Webhooks signature with PHP's built-in functions alone.

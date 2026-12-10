@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Authentication;
+namespace AmritkDevPhp\Authentication;
 
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Optional;
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Required;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkParams;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
+use AmritkDevPhp\Core\Attributes\Optional;
+use AmritkDevPhp\Core\Attributes\Required;
+use AmritkDevPhp\Core\Concerns\SdkModel;
+use AmritkDevPhp\Core\Concerns\SdkParams;
+use AmritkDevPhp\Core\Contracts\BaseModel;
 
 /**
  * Time to create a user account, eh?
  *
- * @see ScalarBw0gpDevPythonPypiTest\Services\AuthenticationService::createUser()
+ * @see AmritkDevPhp\Services\AuthenticationService::createUser()
  *
  * @phpstan-type AuthenticationCreateUserParamsShape = array{
  *   email: string, password: string, name?: string|null

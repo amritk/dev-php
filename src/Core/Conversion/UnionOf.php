@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Conversion;
+namespace AmritkDevPhp\Core\Conversion;
 
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\Converter;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\ConverterSource;
+use AmritkDevPhp\Core\Contracts\BaseModel;
+use AmritkDevPhp\Core\Conversion;
+use AmritkDevPhp\Core\Conversion\Contracts\Converter;
+use AmritkDevPhp\Core\Conversion\Contracts\ConverterSource;
 
 /**
  * @internal

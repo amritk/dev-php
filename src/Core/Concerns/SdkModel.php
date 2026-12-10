@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Concerns;
+namespace AmritkDevPhp\Core\Concerns;
 
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\CoerceState;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\Converter;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\ModelOf;
-use ScalarBw0gpDevPythonPypiTest\Core\Util;
+use AmritkDevPhp\Core\Contracts\BaseModel;
+use AmritkDevPhp\Core\Conversion;
+use AmritkDevPhp\Core\Conversion\CoerceState;
+use AmritkDevPhp\Core\Conversion\Contracts\Converter;
+use AmritkDevPhp\Core\Conversion\ModelOf;
+use AmritkDevPhp\Core\Util;
 
 /**
  * @internal

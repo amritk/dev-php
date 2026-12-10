@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest;
+namespace AmritkDevPhp;
 
 /**
  * Named environments the client can be pointed at; see `Client::ENVIRONMENTS`.

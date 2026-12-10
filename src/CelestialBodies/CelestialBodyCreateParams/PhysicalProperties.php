@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams;
+namespace AmritkDevPhp\CelestialBodies\CelestialBodyCreateParams;
 
-use ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\PhysicalProperties\Temperature;
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Optional;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
+use AmritkDevPhp\CelestialBodies\CelestialBodyCreateParams\PhysicalProperties\Temperature;
+use AmritkDevPhp\Core\Attributes\Optional;
+use AmritkDevPhp\Core\Concerns\SdkModel;
+use AmritkDevPhp\Core\Contracts\BaseModel;
 
 /**
- * @phpstan-import-type TemperatureShape from \ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\PhysicalProperties\Temperature
+ * @phpstan-import-type TemperatureShape from \AmritkDevPhp\CelestialBodies\CelestialBodyCreateParams\PhysicalProperties\Temperature
  *
  * @phpstan-type PhysicalPropertiesShape = array{
  *   gravity?: float|null,

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Authentication;
+namespace AmritkDevPhp\Authentication;
 
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Required;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkParams;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
+use AmritkDevPhp\Core\Attributes\Required;
+use AmritkDevPhp\Core\Concerns\SdkModel;
+use AmritkDevPhp\Core\Concerns\SdkParams;
+use AmritkDevPhp\Core\Contracts\BaseModel;
 
 /**
  * Yeah, this is the boring security stuff. Just get your super secret token and move on.
  *
- * @see ScalarBw0gpDevPythonPypiTest\Services\AuthenticationService::createToken()
+ * @see AmritkDevPhp\Services\AuthenticationService::createToken()
  *
  * @phpstan-type AuthenticationCreateTokenParamsShape = array{
  *   email: string, password: string

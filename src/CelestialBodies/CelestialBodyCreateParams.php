@@ -2,30 +2,30 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\CelestialBodies;
+namespace AmritkDevPhp\CelestialBodies;
 
-use ScalarBw0gpDevPythonPypiTest\Authentication\UserParam;
-use ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\Atmosphere;
-use ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\Orbit;
-use ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\PhysicalProperties;
-use ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\Type;
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Optional;
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Required;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkParams;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
-use ScalarBw0gpDevPythonPypiTest\Planets\SatelliteParam;
+use AmritkDevPhp\Authentication\UserParam;
+use AmritkDevPhp\CelestialBodies\CelestialBodyCreateParams\Atmosphere;
+use AmritkDevPhp\CelestialBodies\CelestialBodyCreateParams\Orbit;
+use AmritkDevPhp\CelestialBodies\CelestialBodyCreateParams\PhysicalProperties;
+use AmritkDevPhp\CelestialBodies\CelestialBodyCreateParams\Type;
+use AmritkDevPhp\Core\Attributes\Optional;
+use AmritkDevPhp\Core\Attributes\Required;
+use AmritkDevPhp\Core\Concerns\SdkModel;
+use AmritkDevPhp\Core\Concerns\SdkParams;
+use AmritkDevPhp\Core\Contracts\BaseModel;
+use AmritkDevPhp\Planets\SatelliteParam;
 
 /**
  * Create a celestial body.
  *
- * @see ScalarBw0gpDevPythonPypiTest\Services\CelestialBodiesService::create()
+ * @see AmritkDevPhp\Services\CelestialBodiesService::create()
  *
- * @phpstan-import-type AtmosphereShape from \ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\Atmosphere
- * @phpstan-import-type UserParamShape from \ScalarBw0gpDevPythonPypiTest\Authentication\UserParam
- * @phpstan-import-type PhysicalPropertiesShape from \ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\PhysicalProperties
- * @phpstan-import-type SatelliteParamShape from \ScalarBw0gpDevPythonPypiTest\Planets\SatelliteParam
- * @phpstan-import-type OrbitShape from \ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\Orbit
+ * @phpstan-import-type AtmosphereShape from \AmritkDevPhp\CelestialBodies\CelestialBodyCreateParams\Atmosphere
+ * @phpstan-import-type UserParamShape from \AmritkDevPhp\Authentication\UserParam
+ * @phpstan-import-type PhysicalPropertiesShape from \AmritkDevPhp\CelestialBodies\CelestialBodyCreateParams\PhysicalProperties
+ * @phpstan-import-type SatelliteParamShape from \AmritkDevPhp\Planets\SatelliteParam
+ * @phpstan-import-type OrbitShape from \AmritkDevPhp\CelestialBodies\CelestialBodyCreateParams\Orbit
  *
  * @phpstan-type CelestialBodyCreateParamsShape = array{
  *   name: string,

@@ -1,13 +1,13 @@
 <?php
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Exceptions;
+namespace AmritkDevPhp\Core\Exceptions;
 
+use AmritkDevPhp\Core\Implementation\RawResponse;
+use AmritkDevPhp\Core\Implementation\RequestLog;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use ScalarBw0gpDevPythonPypiTest\Core\Implementation\RawResponse;
-use ScalarBw0gpDevPythonPypiTest\Core\Implementation\RequestLog;
 
-class APIException extends ScalarBw0gpDevPythonPypiTestException
+class APIException extends AmritkDevPhpException
 {
     public ?int $status = null;
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-use ScalarBw0gpDevPythonPypiTest\Client;
+use AmritkDevPhp\Client;
 
 $client = new Client();
 

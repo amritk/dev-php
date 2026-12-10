@@ -34,7 +34,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-use ScalarBw0gpDevPythonPypiTest\Client;
+use AmritkDevPhp\Client;
 
 $client = new Client();
 
@@ -68,7 +68,7 @@ To install from git, add the repository to your project's `composer.json` and re
 ```json
 {
   "repositories": [{ "type": "vcs", "url": "<repository url>" }],
-  "require": { "scalar-bw0gp/dev-python-pypi-test": "dev-main" }
+  "require": { "amritk/dev-php": "dev-main" }
 }
 ```
 
@@ -76,8 +76,8 @@ Or reference a local checkout:
 
 ```json
 {
-  "repositories": [{ "type": "path", "url": "/path/to/scalar-bw0gp/dev-python-pypi-test" }],
-  "require": { "scalar-bw0gp/dev-python-pypi-test": "*" }
+  "repositories": [{ "type": "path", "url": "/path/to/amritk/dev-php" }],
+  "require": { "amritk/dev-php": "*" }
 }
 ```
 

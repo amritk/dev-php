@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts;
+namespace AmritkDevPhp\Core\Conversion\Contracts;
 
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\CoerceState;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\DumpState;
+use AmritkDevPhp\Core\Conversion\CoerceState;
+use AmritkDevPhp\Core\Conversion\DumpState;
 
 /**
  * @internal

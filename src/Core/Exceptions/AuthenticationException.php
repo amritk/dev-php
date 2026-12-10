@@ -1,9 +1,9 @@
 <?php
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Exceptions;
+namespace AmritkDevPhp\Core\Exceptions;
 
 class AuthenticationException extends APIStatusException
 {
     /** @var string */
-    protected const DESC = 'ScalarBw0gpDevPythonPypiTest Authentication Exception';
+    protected const DESC = 'AmritkDevPhp Authentication Exception';
 }

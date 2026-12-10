@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Core;
+namespace AmritkDevPhp\Core;
 
+use AmritkDevPhp\RequestOptions;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use ScalarBw0gpDevPythonPypiTest\RequestOptions;
 
 /**
  * Wraps every HTTP attempt a request makes: the first one, each retry, and each redirect hop.

@@ -2,8 +2,13 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest;
+namespace AmritkDevPhp;
 
+use AmritkDevPhp\Core\Attributes\Optional;
+use AmritkDevPhp\Core\Attributes\Required as Property;
+use AmritkDevPhp\Core\Concerns\SdkModel;
+use AmritkDevPhp\Core\Contracts\BaseModel;
+use AmritkDevPhp\Core\Middleware;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\RequestInterface;
@@ -11,11 +16,6 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamFactoryInterface;
 use Psr\Http\Message\UriFactoryInterface;
 use Psr\Log\LoggerInterface;
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Optional;
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Required as Property;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
-use ScalarBw0gpDevPythonPypiTest\Core\Middleware;
 
 /**
  * @phpstan-type MiddlewareItem = Middleware|callable(RequestInterface, callable(RequestInterface): ResponseInterface, RequestOptions): ResponseInterface

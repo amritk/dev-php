@@ -1,16 +1,16 @@
 ---
 name: scalar-galaxy-php-sdk
-description: "PHP SDK for Scalar Galaxy API. Use when writing PHP code that calls Scalar Galaxy API with the scalar-bw0gp/dev-python-pypi-test package: installing it, constructing and authenticating the client, and calling API operations."
+description: "PHP SDK for Scalar Galaxy API. Use when writing PHP code that calls Scalar Galaxy API with the amritk/dev-php package: installing it, constructing and authenticating the client, and calling API operations."
 ---
 
 # Scalar Galaxy PHP SDK
 
-Generated PHP client for Scalar Galaxy API, published as `scalar-bw0gp/dev-python-pypi-test`. Use the generated client instead of hand-writing HTTP requests.
+Generated PHP client for Scalar Galaxy API, published as `amritk/dev-php`. Use the generated client instead of hand-writing HTTP requests.
 
 ## Install
 
 ```sh
-composer require scalar-bw0gp/dev-python-pypi-test
+composer require amritk/dev-php
 ```
 
 ## Client setup and authentication
@@ -18,7 +18,7 @@ composer require scalar-bw0gp/dev-python-pypi-test
 ```php
 <?php
 
-use ScalarBw0gpDevPythonPypiTest\Client;
+use AmritkDevPhp\Client;
 
 $client = new Client(bearerAuth: getenv('BEARER_AUTH') ?: null);
 ```
@@ -39,7 +39,7 @@ Provide credentials using the options below. Environment variables are read auto
 ```php
 <?php
 
-use ScalarBw0gpDevPythonPypiTest\Client;
+use AmritkDevPhp\Client;
 
 $client = new Client(bearerAuth: getenv('BEARER_AUTH') ?: null);
 

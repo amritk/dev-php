@@ -1,15 +1,15 @@
 <?php
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Exceptions;
+namespace AmritkDevPhp\Core\Exceptions;
 
+use AmritkDevPhp\Core\Util;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use ScalarBw0gpDevPythonPypiTest\Core\Util;
 
 class APIStatusException extends APIException
 {
     /** @var string */
-    protected const DESC = 'ScalarBw0gpDevPythonPypiTest API Status Error';
+    protected const DESC = 'AmritkDevPhp API Status Error';
 
     public ?int $status;
 

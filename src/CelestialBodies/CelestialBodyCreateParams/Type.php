@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams;
+namespace AmritkDevPhp\CelestialBodies\CelestialBodyCreateParams;
 
 /**
  * One of `planet`, `terrestrial`, `gas_giant`, `ice_giant`, `dwarf`, `super_earth`, `satellite`, `moon`, `asteroid` or `comet`.

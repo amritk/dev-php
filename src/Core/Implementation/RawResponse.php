@@ -1,21 +1,21 @@
 <?php
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Implementation;
+namespace AmritkDevPhp\Core\Implementation;
 
+use AmritkDevPhp\Core\BaseClient;
+use AmritkDevPhp\Core\Concerns\ResponseProxy;
+use AmritkDevPhp\Core\Contracts\BaseResponse;
+use AmritkDevPhp\Core\Conversion;
+use AmritkDevPhp\Core\Conversion\Contracts\Converter;
+use AmritkDevPhp\Core\Conversion\Contracts\ConverterSource;
+use AmritkDevPhp\Core\Util;
+use AmritkDevPhp\RequestOptions;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamInterface;
-use ScalarBw0gpDevPythonPypiTest\Core\BaseClient;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\ResponseProxy;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseResponse;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\Converter;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\ConverterSource;
-use ScalarBw0gpDevPythonPypiTest\Core\Util;
-use ScalarBw0gpDevPythonPypiTest\RequestOptions;
 
 /**
- * @phpstan-import-type NormalizedRequest from \ScalarBw0gpDevPythonPypiTest\Core\BaseClient
+ * @phpstan-import-type NormalizedRequest from \AmritkDevPhp\Core\BaseClient
  *
  * @internal
  *

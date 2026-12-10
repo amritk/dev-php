@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Planets;
+namespace AmritkDevPhp\Planets;
 
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Optional;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkParams;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
-use ScalarBw0gpDevPythonPypiTest\Core\FileParam;
+use AmritkDevPhp\Core\Attributes\Optional;
+use AmritkDevPhp\Core\Concerns\SdkModel;
+use AmritkDevPhp\Core\Concerns\SdkParams;
+use AmritkDevPhp\Core\Contracts\BaseModel;
+use AmritkDevPhp\Core\FileParam;
 
 /**
  * Got a crazy good photo of a planet? Share it with the world!
  *
- * @see ScalarBw0gpDevPythonPypiTest\Services\PlanetsService::uploadImage()
+ * @see AmritkDevPhp\Services\PlanetsService::uploadImage()
  *
  * @phpstan-type PlanetUploadImageParamsShape = array{
  *   image?: string|null|FileParam

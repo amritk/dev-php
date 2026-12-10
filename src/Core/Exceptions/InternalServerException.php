@@ -1,9 +1,9 @@
 <?php
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Exceptions;
+namespace AmritkDevPhp\Core\Exceptions;
 
 class InternalServerException extends APIStatusException
 {
     /** @var string */
-    protected const DESC = 'ScalarBw0gpDevPythonPypiTest Internal Server Exception';
+    protected const DESC = 'AmritkDevPhp Internal Server Exception';
 }

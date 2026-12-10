@@ -23,7 +23,7 @@ Complete reference of every operation, grouped by resource. See [the README](./R
 ```php
 <?php
 
-use ScalarBw0gpDevPythonPypiTest\Client;
+use AmritkDevPhp\Client;
 
 $client = new Client(bearerAuth: getenv('BEARER_AUTH') ?: null);
 ```
