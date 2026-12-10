@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.0-beta](https://github.com/amritk/dev-php/compare/v0.2.2...v0.3.0-beta) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 3 breaking changes to the SDK surface.
+    - enum-values `post /celestial-bodies body.type` — enum values differ (breaking: new enum value; breaks exhaustive switches and matches)
+    - request-shape `post /celestial-bodies body.id` — field only in before (breaking: the new snapshot no longer has it)
+    - request-shape `post /celestial-bodies body.id` — field only in before (breaking: the new snapshot no longer has it)
+
+### Features
+
+* **api:** update SDK surface (7 changes) ([bb28cd7](https://github.com/amritk/dev-php/commit/bb28cd7e9ef7b27154a661948ccee4ff5eb3a51f))
+
 ## [0.2.2](https://github.com/amritk/dev-php/compare/v0.2.1...v0.2.2) (2026-12-10)
 
 
