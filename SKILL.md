@@ -1,11 +1,11 @@
 ---
-name: demo-api-scalar-galaxy-php-sdk
-description: "PHP SDK for Demo API (Scalar Galaxy). Use when writing PHP code that calls Demo API (Scalar Galaxy) with the acme/dev-php-test package: installing it, constructing and authenticating the client, and calling API operations."
+name: scalar-galaxy-php-sdk
+description: "PHP SDK for Scalar Galaxy API. Use when writing PHP code that calls Scalar Galaxy API with the acme/dev-php-test package: installing it, constructing and authenticating the client, and calling API operations."
 ---
 
-# Demo API (Scalar Galaxy) PHP SDK
+# Scalar Galaxy PHP SDK
 
-Generated PHP client for Demo API (Scalar Galaxy), published as `acme/dev-php-test`. Use the generated client instead of hand-writing HTTP requests.
+Generated PHP client for Scalar Galaxy API, published as `acme/dev-php-test`. Use the generated client instead of hand-writing HTTP requests.
 
 ## Install
 

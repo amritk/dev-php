@@ -123,7 +123,7 @@ class Client extends BaseClient
         $headers = [
             'Content-Type' => 'application/json',
             'Accept' => 'application/json',
-            'User-Agent' => sprintf('DemoApiScalarGalaxy/PHP %s', VERSION),
+            'User-Agent' => sprintf('ScalarGalaxy/PHP %s', VERSION),
             'X-Scalar-Lang' => 'php',
             'X-Scalar-Package-Version' => VERSION,
             'X-Scalar-Arch' => Util::machtype(),
@@ -170,6 +170,18 @@ class Client extends BaseClient
     }
 
     /** @return array<string,string> */
+    protected function authQuery(): array
+    {
+        return [...$this->apiKeyQueryScheme()];
+    }
+
+    /** @return array<string,string> */
+    protected function authCookies(): array
+    {
+        return [...$this->apiKeyCookieScheme()];
+    }
+
+    /** @return array<string,string> */
     protected function bearerAuthScheme(): array
     {
         return (
@@ -200,6 +212,18 @@ class Client extends BaseClient
     }
 
     /** @return array<string,string> */
+    protected function apiKeyQueryScheme(): array
+    {
+        return $this->apiKeyQuery ? ['api_key' => $this->apiKeyQuery] : [];
+    }
+
+    /** @return array<string,string> */
+    protected function apiKeyCookieScheme(): array
+    {
+        return $this->apiKeyCookie ? ['api_key' => $this->apiKeyCookie] : [];
+    }
+
+    /** @return array<string,string> */
     protected function oAuth2Scheme(): array
     {
         return (
@@ -215,6 +239,65 @@ class Client extends BaseClient
                 ? ['Authorization' => "Bearer {$this->openIDConnect}"]
                 : []
         );
+    }
+
+    /**
+     * @param array<string,string|int|list<string|int>|null> $headers
+     *
+     * @return array<string,string|int|list<string|int>|null>
+     */
+    protected function withAuthCookies(array $headers): array
+    {
+        $cookies = self::cookiePairs($this->headers);
+        foreach ($this->authCookies() as $name => $value) {
+            $cookies[$name] = $value;
+        }
+        foreach (self::cookiePairs($headers) as $name => $value) {
+            $cookies[$name] = $value;
+        }
+        foreach (array_keys($headers) as $name) {
+            if (0 === strcasecmp($name, 'Cookie')) {
+                unset($headers[$name]);
+            }
+        }
+
+        if ([] === $cookies) {
+            return $headers;
+        }
+
+        $pairs = [];
+        foreach ($cookies as $name => $value) {
+            $pairs[] = "{$name}={$value}";
+        }
+        $headers['Cookie'] = implode('; ', $pairs);
+
+        return $headers;
+    }
+
+    /**
+     * @param array<string,string|int|list<string|int>|null> $headers
+     *
+     * @return array<string,string>
+     */
+    protected static function cookiePairs(array $headers): array
+    {
+        $cookies = [];
+        foreach ($headers as $name => $value) {
+            if (0 !== strcasecmp($name, 'Cookie')) {
+                continue;
+            }
+
+            foreach (is_array($value) ? $value : [$value] as $line) {
+                foreach (explode(';', (string) $line) as $pair) {
+                    $parts = explode('=', trim($pair), 2);
+                    if ('' !== $parts[0]) {
+                        $cookies[$parts[0]] = $parts[1] ?? '';
+                    }
+                }
+            }
+        }
+
+        return $cookies;
     }
 
     /**
@@ -238,8 +321,11 @@ class Client extends BaseClient
         return parent::buildRequest(
             method: $method,
             path: $path,
-            query: $query,
-            headers: [...$this->authHeaders(), ...$headers],
+            query: [...$this->authQuery(), ...$query],
+            headers: $this->withAuthCookies([
+                ...$this->authHeaders(),
+                ...$headers,
+            ]),
             body: $body,
             opts: $opts,
         );
