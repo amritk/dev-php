@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Planets\Satellite;
+namespace AmritkDevPhp\Planets\Satellite;
 
 enum Type: string
 {

@@ -1,13 +1,13 @@
 <?php
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Concerns;
+namespace AmritkDevPhp\Core\Concerns;
 
+use AmritkDevPhp\Core\Contracts\BaseStream;
+use AmritkDevPhp\Core\Conversion\Contracts\Converter;
+use AmritkDevPhp\Core\Conversion\Contracts\ConverterSource;
+use AmritkDevPhp\Core\Implementation\IteratorExit;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseStream;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\Converter;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\ConverterSource;
-use ScalarBw0gpDevPythonPypiTest\Core\Implementation\IteratorExit;
 
 /**
  * @internal

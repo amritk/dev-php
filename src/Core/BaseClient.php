@@ -2,26 +2,26 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Core;
+namespace AmritkDevPhp\Core;
 
+use AmritkDevPhp\Core\Contracts\BasePage;
+use AmritkDevPhp\Core\Contracts\BaseResponse;
+use AmritkDevPhp\Core\Contracts\BaseStream;
+use AmritkDevPhp\Core\Conversion\Contracts\Converter;
+use AmritkDevPhp\Core\Conversion\Contracts\ConverterSource;
+use AmritkDevPhp\Core\Exceptions\APIConnectionException;
+use AmritkDevPhp\Core\Exceptions\APIStatusException;
+use AmritkDevPhp\Core\Exceptions\APITimeoutException;
+use AmritkDevPhp\Core\Exceptions\RetryableException;
+use AmritkDevPhp\Core\Implementation\RawResponse;
+use AmritkDevPhp\Core\Implementation\RequestLog;
+use AmritkDevPhp\Core\Implementation\StreamingHttpClient;
+use AmritkDevPhp\RequestOptions;
 use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamInterface;
 use Psr\Http\Message\UriInterface;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BasePage;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseResponse;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseStream;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\Converter;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\ConverterSource;
-use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\APIConnectionException;
-use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\APIStatusException;
-use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\APITimeoutException;
-use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\RetryableException;
-use ScalarBw0gpDevPythonPypiTest\Core\Implementation\RawResponse;
-use ScalarBw0gpDevPythonPypiTest\Core\Implementation\RequestLog;
-use ScalarBw0gpDevPythonPypiTest\Core\Implementation\StreamingHttpClient;
-use ScalarBw0gpDevPythonPypiTest\RequestOptions;
 
 /**
  * In a `NormalizedRequest`, `path` is the operation's resolved path, before the base URL is joined
@@ -30,8 +30,8 @@ use ScalarBw0gpDevPythonPypiTest\RequestOptions;
  * string. `security` is the requirements the request's credentials were selected from (see
  * `request()`), kept so a later page is sent with the same ones.
  *
- * @phpstan-import-type RequestOpts from \ScalarBw0gpDevPythonPypiTest\RequestOptions
- * @phpstan-import-type MiddlewareItem from \ScalarBw0gpDevPythonPypiTest\RequestOptions
+ * @phpstan-import-type RequestOpts from \AmritkDevPhp\RequestOptions
+ * @phpstan-import-type MiddlewareItem from \AmritkDevPhp\RequestOptions
  *
  * @phpstan-type NormalizedRequest = array{
  *   method: string,

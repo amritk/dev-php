@@ -11,7 +11,7 @@
       "src/Version.php"
     ],
     "psr-4": {
-      "ScalarBw0gpDevPythonPypiTest\\": "src/"
+      "AmritkDevPhp\\": "src/"
     }
   },
   "autoload-dev": {
@@ -31,7 +31,7 @@
   },
   "description": "The Scalar Galaxy is an example OpenAPI document to test OpenAPI tools and libraries. It's a fictional universe with fictional planets and fictional data. Get all the data for all planets.",
   "homepage": "https://github.com/amritk/dev-php",
-  "name": "scalar-bw0gp/dev-python-pypi-test",
+  "name": "amritk/dev-php",
   "require": {
     "php": "^8.2",
     "php-http/discovery": "^1",

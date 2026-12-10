@@ -2,37 +2,37 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Services;
+namespace AmritkDevPhp\Services;
 
-use ScalarBw0gpDevPythonPypiTest\Authentication\UserParam;
-use ScalarBw0gpDevPythonPypiTest\Client;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseResponse;
-use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\APIException;
-use ScalarBw0gpDevPythonPypiTest\Core\FileParam;
-use ScalarBw0gpDevPythonPypiTest\Planets\Planet;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\Atmosphere;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\PhysicalProperties;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\Type;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetListParams;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetListResponse;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetUploadImageParams;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetUploadImageResponse;
-use ScalarBw0gpDevPythonPypiTest\Planets\SatelliteParam;
-use ScalarBw0gpDevPythonPypiTest\RequestOptions;
-use ScalarBw0gpDevPythonPypiTest\ServiceContracts\PlanetsRawContract;
+use AmritkDevPhp\Authentication\UserParam;
+use AmritkDevPhp\Client;
+use AmritkDevPhp\Core\Contracts\BaseResponse;
+use AmritkDevPhp\Core\Exceptions\APIException;
+use AmritkDevPhp\Core\FileParam;
+use AmritkDevPhp\Planets\Planet;
+use AmritkDevPhp\Planets\PlanetCreateParams;
+use AmritkDevPhp\Planets\PlanetCreateParams\Atmosphere;
+use AmritkDevPhp\Planets\PlanetCreateParams\PhysicalProperties;
+use AmritkDevPhp\Planets\PlanetCreateParams\Type;
+use AmritkDevPhp\Planets\PlanetListParams;
+use AmritkDevPhp\Planets\PlanetListResponse;
+use AmritkDevPhp\Planets\PlanetUpdateParams;
+use AmritkDevPhp\Planets\PlanetUploadImageParams;
+use AmritkDevPhp\Planets\PlanetUploadImageResponse;
+use AmritkDevPhp\Planets\SatelliteParam;
+use AmritkDevPhp\RequestOptions;
+use AmritkDevPhp\ServiceContracts\PlanetsRawContract;
 
 /**
  * Everything about planets.
  *
- * @phpstan-import-type AtmosphereShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\Atmosphere
- * @phpstan-import-type UserParamShape from \ScalarBw0gpDevPythonPypiTest\Authentication\UserParam
- * @phpstan-import-type PhysicalPropertiesShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\PhysicalProperties
- * @phpstan-import-type SatelliteParamShape from \ScalarBw0gpDevPythonPypiTest\Planets\SatelliteParam
- * @phpstan-import-type AtmosphereShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Atmosphere as AtmosphereShape1
- * @phpstan-import-type PhysicalPropertiesShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\PhysicalProperties as PhysicalPropertiesShape1
- * @phpstan-import-type RequestOpts from \ScalarBw0gpDevPythonPypiTest\RequestOptions
+ * @phpstan-import-type AtmosphereShape from \AmritkDevPhp\Planets\PlanetCreateParams\Atmosphere
+ * @phpstan-import-type UserParamShape from \AmritkDevPhp\Authentication\UserParam
+ * @phpstan-import-type PhysicalPropertiesShape from \AmritkDevPhp\Planets\PlanetCreateParams\PhysicalProperties
+ * @phpstan-import-type SatelliteParamShape from \AmritkDevPhp\Planets\SatelliteParam
+ * @phpstan-import-type AtmosphereShape from \AmritkDevPhp\Planets\PlanetUpdateParams\Atmosphere as AtmosphereShape1
+ * @phpstan-import-type PhysicalPropertiesShape from \AmritkDevPhp\Planets\PlanetUpdateParams\PhysicalProperties as PhysicalPropertiesShape1
+ * @phpstan-import-type RequestOpts from \AmritkDevPhp\RequestOptions
  */
 final class PlanetsRawService implements PlanetsRawContract
 {
@@ -122,15 +122,15 @@ final class PlanetsRawService implements PlanetsRawContract
      * @param int $planetID The ID of the planet to get
      * @param array{
      *   name: string,
-     *   type: \ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Type|value-of<\ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Type>,
-     *   atmosphere?: list<\ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Atmosphere|AtmosphereShape1>,
+     *   type: \AmritkDevPhp\Planets\PlanetUpdateParams\Type|value-of<\AmritkDevPhp\Planets\PlanetUpdateParams\Type>,
+     *   atmosphere?: list<\AmritkDevPhp\Planets\PlanetUpdateParams\Atmosphere|AtmosphereShape1>,
      *   creator?: UserParam|UserParamShape,
      *   description?: string|null,
      *   discoveredAt?: \DateTimeInterface,
      *   failureCallbackURL?: string,
      *   habitabilityIndex?: float,
      *   image?: string|null,
-     *   physicalProperties?: \ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\PhysicalProperties|PhysicalPropertiesShape1,
+     *   physicalProperties?: \AmritkDevPhp\Planets\PlanetUpdateParams\PhysicalProperties|PhysicalPropertiesShape1,
      *   satellites?: list<SatelliteParam|SatelliteParamShape>,
      *   successCallbackURL?: string,
      *   tags?: list<string>,

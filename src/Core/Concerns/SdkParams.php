@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Concerns;
+namespace AmritkDevPhp\Core\Concerns;
 
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\DumpState;
-use ScalarBw0gpDevPythonPypiTest\RequestOptions;
+use AmritkDevPhp\Core\Conversion;
+use AmritkDevPhp\Core\Conversion\DumpState;
+use AmritkDevPhp\RequestOptions;
 
 /**
  * @internal

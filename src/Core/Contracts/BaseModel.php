@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Contracts;
+namespace AmritkDevPhp\Core\Contracts;
 
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\ConverterSource;
+use AmritkDevPhp\Core\Conversion\Contracts\ConverterSource;
 
 /**
  * @internal

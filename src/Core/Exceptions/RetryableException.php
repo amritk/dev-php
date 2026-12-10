@@ -1,6 +1,6 @@
 <?php
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Exceptions;
+namespace AmritkDevPhp\Core\Exceptions;
 
 /**
  * Thrown from a middleware to have the current attempt retried, the way a connection error is:
@@ -8,10 +8,10 @@ namespace ScalarBw0gpDevPythonPypiTest\Core\Exceptions;
  * again. When no retry is left the exception reaches the caller as it was thrown, its cause kept as
  * `getPrevious()`.
  */
-class RetryableException extends ScalarBw0gpDevPythonPypiTestException
+class RetryableException extends AmritkDevPhpException
 {
     /** @var string */
-    protected const DESC = 'ScalarBw0gpDevPythonPypiTest Retryable Error';
+    protected const DESC = 'AmritkDevPhp Retryable Error';
 
     public function __construct(
         string $message = 'Retryable error.',

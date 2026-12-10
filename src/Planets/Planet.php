@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Planets;
+namespace AmritkDevPhp\Planets;
 
-use ScalarBw0gpDevPythonPypiTest\Authentication\User;
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Optional;
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Required;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
-use ScalarBw0gpDevPythonPypiTest\Planets\Planet\Atmosphere;
-use ScalarBw0gpDevPythonPypiTest\Planets\Planet\PhysicalProperties;
-use ScalarBw0gpDevPythonPypiTest\Planets\Planet\Type;
+use AmritkDevPhp\Authentication\User;
+use AmritkDevPhp\Core\Attributes\Optional;
+use AmritkDevPhp\Core\Attributes\Required;
+use AmritkDevPhp\Core\Concerns\SdkModel;
+use AmritkDevPhp\Core\Contracts\BaseModel;
+use AmritkDevPhp\Planets\Planet\Atmosphere;
+use AmritkDevPhp\Planets\Planet\PhysicalProperties;
+use AmritkDevPhp\Planets\Planet\Type;
 
 /**
  * A planet in the Scalar Galaxy.
  *
- * @phpstan-import-type AtmosphereShape from \ScalarBw0gpDevPythonPypiTest\Planets\Planet\Atmosphere
- * @phpstan-import-type UserShape from \ScalarBw0gpDevPythonPypiTest\Authentication\User
- * @phpstan-import-type PhysicalPropertiesShape from \ScalarBw0gpDevPythonPypiTest\Planets\Planet\PhysicalProperties
- * @phpstan-import-type SatelliteShape from \ScalarBw0gpDevPythonPypiTest\Planets\Satellite
+ * @phpstan-import-type AtmosphereShape from \AmritkDevPhp\Planets\Planet\Atmosphere
+ * @phpstan-import-type UserShape from \AmritkDevPhp\Authentication\User
+ * @phpstan-import-type PhysicalPropertiesShape from \AmritkDevPhp\Planets\Planet\PhysicalProperties
+ * @phpstan-import-type SatelliteShape from \AmritkDevPhp\Planets\Satellite
  *
  * @phpstan-type PlanetShape = array{
  *   id: int,

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\ServiceContracts;
+namespace AmritkDevPhp\ServiceContracts;
 
-use ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseResponse;
-use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\APIException;
-use ScalarBw0gpDevPythonPypiTest\Planets\Planet;
-use ScalarBw0gpDevPythonPypiTest\Planets\Satellite;
-use ScalarBw0gpDevPythonPypiTest\RequestOptions;
+use AmritkDevPhp\CelestialBodies\CelestialBodyCreateParams;
+use AmritkDevPhp\Core\Contracts\BaseResponse;
+use AmritkDevPhp\Core\Exceptions\APIException;
+use AmritkDevPhp\Planets\Planet;
+use AmritkDevPhp\Planets\Satellite;
+use AmritkDevPhp\RequestOptions;
 
 /**
- * @phpstan-import-type RequestOpts from \ScalarBw0gpDevPythonPypiTest\RequestOptions
+ * @phpstan-import-type RequestOpts from \AmritkDevPhp\RequestOptions
  */
 interface CelestialBodiesRawContract
 {

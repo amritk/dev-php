@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Planets;
+namespace AmritkDevPhp\Planets;
 
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Optional;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
-use ScalarBw0gpDevPythonPypiTest\Planets\PaginatedResource\Meta;
+use AmritkDevPhp\Core\Attributes\Optional;
+use AmritkDevPhp\Core\Concerns\SdkModel;
+use AmritkDevPhp\Core\Contracts\BaseModel;
+use AmritkDevPhp\Planets\PaginatedResource\Meta;
 
 /**
- * @phpstan-import-type MetaShape from \ScalarBw0gpDevPythonPypiTest\Planets\PaginatedResource\Meta
- * @phpstan-import-type PlanetShape from \ScalarBw0gpDevPythonPypiTest\Planets\Planet
+ * @phpstan-import-type MetaShape from \AmritkDevPhp\Planets\PaginatedResource\Meta
+ * @phpstan-import-type PlanetShape from \AmritkDevPhp\Planets\Planet
  *
  * @phpstan-type PlanetListResponseShape = array{
  *   meta?: null|Meta|MetaShape, data?: list<Planet|PlanetShape>|null

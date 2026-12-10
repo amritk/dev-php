@@ -1,13 +1,13 @@
 <?php
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Exceptions;
+namespace AmritkDevPhp\Core\Exceptions;
 
 use Psr\Http\Message\RequestInterface;
 
 class APITimeoutException extends APIConnectionException
 {
     /** @var string */
-    protected const DESC = 'ScalarBw0gpDevPythonPypiTest API Timeout Exception';
+    protected const DESC = 'AmritkDevPhp API Timeout Exception';
 
     public function __construct(
         RequestInterface $request,

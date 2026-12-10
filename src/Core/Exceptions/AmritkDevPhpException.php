@@ -1,13 +1,13 @@
 <?php
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Exceptions;
+namespace AmritkDevPhp\Core\Exceptions;
 
-use ScalarBw0gpDevPythonPypiTest\Core\Implementation\RequestLog;
+use AmritkDevPhp\Core\Implementation\RequestLog;
 
-class ScalarBw0gpDevPythonPypiTestException extends \Exception
+class AmritkDevPhpException extends \Exception
 {
     /** @var string */
-    protected const DESC = 'ScalarBw0gpDevPythonPypiTest Error';
+    protected const DESC = 'AmritkDevPhp Error';
 
     /** The display {@see withDisplayedUrl()} put in the message, or null when it holds none. */
     private ?string $displayedUrl = null;

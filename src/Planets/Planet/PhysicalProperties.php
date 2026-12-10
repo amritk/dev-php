@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Planets\Planet;
+namespace AmritkDevPhp\Planets\Planet;
 
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Optional;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
-use ScalarBw0gpDevPythonPypiTest\Planets\Planet\PhysicalProperties\Temperature;
+use AmritkDevPhp\Core\Attributes\Optional;
+use AmritkDevPhp\Core\Concerns\SdkModel;
+use AmritkDevPhp\Core\Contracts\BaseModel;
+use AmritkDevPhp\Planets\Planet\PhysicalProperties\Temperature;
 
 /**
- * @phpstan-import-type TemperatureShape from \ScalarBw0gpDevPythonPypiTest\Planets\Planet\PhysicalProperties\Temperature
+ * @phpstan-import-type TemperatureShape from \AmritkDevPhp\Planets\Planet\PhysicalProperties\Temperature
  *
  * @phpstan-type PhysicalPropertiesShape = array{
  *   gravity?: float|null,
