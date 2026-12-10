@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/amritk/dev-php/compare/v0.2.1...v0.2.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* qa release check for a squash merge ([2a9e11e](https://github.com/amritk/dev-php/commit/2a9e11e62860dc7662446767e9c1fe88439d2d7a))
+
 ## [0.2.1](https://github.com/amritk/dev-php/compare/v0.2.0...v0.2.1) (2026-12-10)
 
 
