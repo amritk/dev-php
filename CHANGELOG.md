@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/amritk/dev-php/compare/v0.2.0...v0.2.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* qa release check for the platform cut ([c95e5e1](https://github.com/amritk/dev-php/commit/c95e5e17b1f85e128c8cec71c5516657102f40a7))
+
 ## [0.2.0](https://github.com/amritk/dev-php/compare/v0.1.0...v0.2.0) (2026-10-19)
 
 
