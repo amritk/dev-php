@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.0-beta.1](https://github.com/amritk/dev-php/compare/v0.3.0-beta...v0.3.0-beta.1) (2026-12-10)
+
+
+### Chores
+
+* **api:** update generated SDK content ([84edf69](https://github.com/amritk/dev-php/commit/84edf6968625d7ea9e0b2f515c81029cecbba0cc))
+* **api:** update SDK repository content ([66f070b](https://github.com/amritk/dev-php/commit/66f070bd0e0c687ae17533f532b5a31419b5dbeb))
+* **api:** update SDK repository content ([805fc08](https://github.com/amritk/dev-php/commit/805fc081d6d989941bda54ff8ce1597863bf27fc))
+* **api:** update SDK repository content ([494f5ef](https://github.com/amritk/dev-php/commit/494f5ef0b8831bef3d7134b791e7eb031705c76c))
+
 ## [0.3.0-beta](https://github.com/amritk/dev-php/compare/v0.2.2...v0.3.0-beta) (2026-12-10)
 
 
