@@ -4,7 +4,10 @@
       "release-type": "simple",
       "extra-files": [
         "src/Version.php"
-      ]
+      ],
+      "versioning": "prerelease",
+      "prerelease-type": "beta",
+      "prerelease": true
     }
   },
   "bump-minor-pre-major": true,

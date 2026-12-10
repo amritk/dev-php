@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Planets\PlanetUpdateParams;
+namespace ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams;
 
 enum Type: string
 {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Core\Contracts;
+namespace ScalarBw0gpDevPythonPypiTest\Core\Contracts;
 
 /**
- * @phpstan-import-type NormalizedRequest from \ScalarBw0gpDevTypescriptTest\Core\BaseClient
+ * @phpstan-import-type NormalizedRequest from \ScalarBw0gpDevPythonPypiTest\Core\BaseClient
  *
  * @internal
  *
@@ -26,6 +26,13 @@ interface BasePage extends \IteratorAggregate
      * @return static<Item>
      */
     public function getNextPage(): static;
+
+    public function hasPreviousPage(): bool;
+
+    /**
+     * @return static<Item>
+     */
+    public function getPreviousPage(): static;
 
     /**
      * @return \Generator<Item>

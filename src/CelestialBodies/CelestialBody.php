@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\CelestialBodies;
+namespace ScalarBw0gpDevPythonPypiTest\CelestialBodies;
 
-use ScalarBw0gpDevTypescriptTest\Core\Concerns\SdkUnion;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\Contracts\Converter;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\Contracts\ConverterSource;
-use ScalarBw0gpDevTypescriptTest\Planets\Planet;
-use ScalarBw0gpDevTypescriptTest\Planets\Satellite;
+use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkUnion;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\Converter;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\ConverterSource;
+use ScalarBw0gpDevPythonPypiTest\Planets\Planet;
+use ScalarBw0gpDevPythonPypiTest\Planets\Satellite;
 
 /**
  * A celestial body which can be either a planet or a satellite.
  *
- * @phpstan-import-type PlanetShape from \ScalarBw0gpDevTypescriptTest\Planets\Planet
- * @phpstan-import-type SatelliteShape from \ScalarBw0gpDevTypescriptTest\Planets\Satellite
+ * @phpstan-import-type PlanetShape from \ScalarBw0gpDevPythonPypiTest\Planets\Planet
+ * @phpstan-import-type SatelliteShape from \ScalarBw0gpDevPythonPypiTest\Planets\Satellite
  *
  * @phpstan-type CelestialBodyVariants = Planet|Satellite
  * @phpstan-type CelestialBodyShape = CelestialBodyVariants|PlanetShape|SatelliteShape

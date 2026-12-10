@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Core\Concerns;
+namespace ScalarBw0gpDevPythonPypiTest\Core\Concerns;
 
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\Contracts\Converter;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\EnumOf;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\Converter;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\EnumOf;
 
 /**
  * @internal

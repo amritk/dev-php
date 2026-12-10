@@ -2,38 +2,39 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\ServiceContracts;
+namespace ScalarBw0gpDevPythonPypiTest\ServiceContracts;
 
-use ScalarBw0gpDevTypescriptTest\Authentication\User;
-use ScalarBw0gpDevTypescriptTest\CelestialBodies\CelestialBodyCreateParams\Atmosphere;
-use ScalarBw0gpDevTypescriptTest\CelestialBodies\CelestialBodyCreateParams\Orbit;
-use ScalarBw0gpDevTypescriptTest\CelestialBodies\CelestialBodyCreateParams\PhysicalProperties;
-use ScalarBw0gpDevTypescriptTest\CelestialBodies\CelestialBodyCreateParams\Type;
-use ScalarBw0gpDevTypescriptTest\Core\Exceptions\APIException;
-use ScalarBw0gpDevTypescriptTest\Planets\Planet;
-use ScalarBw0gpDevTypescriptTest\Planets\Satellite;
-use ScalarBw0gpDevTypescriptTest\RequestOptions;
+use ScalarBw0gpDevPythonPypiTest\Authentication\UserParam;
+use ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\Atmosphere;
+use ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\Orbit;
+use ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\PhysicalProperties;
+use ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\Type;
+use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\APIException;
+use ScalarBw0gpDevPythonPypiTest\Planets\Planet;
+use ScalarBw0gpDevPythonPypiTest\Planets\Satellite;
+use ScalarBw0gpDevPythonPypiTest\Planets\SatelliteParam;
+use ScalarBw0gpDevPythonPypiTest\RequestOptions;
 
 /**
- * @phpstan-import-type AtmosphereShape from \ScalarBw0gpDevTypescriptTest\CelestialBodies\CelestialBodyCreateParams\Atmosphere
- * @phpstan-import-type UserShape from \ScalarBw0gpDevTypescriptTest\Authentication\User
- * @phpstan-import-type PhysicalPropertiesShape from \ScalarBw0gpDevTypescriptTest\CelestialBodies\CelestialBodyCreateParams\PhysicalProperties
- * @phpstan-import-type SatelliteShape from \ScalarBw0gpDevTypescriptTest\Planets\Satellite
- * @phpstan-import-type OrbitShape from \ScalarBw0gpDevTypescriptTest\CelestialBodies\CelestialBodyCreateParams\Orbit
- * @phpstan-import-type RequestOpts from \ScalarBw0gpDevTypescriptTest\RequestOptions
+ * @phpstan-import-type AtmosphereShape from \ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\Atmosphere
+ * @phpstan-import-type UserParamShape from \ScalarBw0gpDevPythonPypiTest\Authentication\UserParam
+ * @phpstan-import-type PhysicalPropertiesShape from \ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\PhysicalProperties
+ * @phpstan-import-type SatelliteParamShape from \ScalarBw0gpDevPythonPypiTest\Planets\SatelliteParam
+ * @phpstan-import-type OrbitShape from \ScalarBw0gpDevPythonPypiTest\CelestialBodies\CelestialBodyCreateParams\Orbit
+ * @phpstan-import-type RequestOpts from \ScalarBw0gpDevPythonPypiTest\RequestOptions
  */
 interface CelestialBodiesContract
 {
     /**
      * @api
      *
-     * @param Type|value-of<Type> $type
+     * @param Type|value-of<Type> $type one of `planet`, `terrestrial`, `gas_giant`, `ice_giant`, `dwarf`, `super_earth`, `satellite`, `moon`, `asteroid` or `comet`
      * @param list<Atmosphere|AtmosphereShape> $atmosphere Atmospheric composition
-     * @param User|UserShape $creator A user
+     * @param UserParam|UserParamShape $creator A user
      * @param string $failureCallbackURL URL which gets invoked upon a failed operation
      * @param float $habitabilityIndex A score from 0 to 1 indicating potential habitability
      * @param PhysicalProperties|PhysicalPropertiesShape $physicalProperties
-     * @param list<Satellite|SatelliteShape> $satellites
+     * @param list<SatelliteParam|SatelliteParamShape> $satellites
      * @param string $successCallbackURL URL which gets invoked upon a successful operation
      * @param list<string> $tags
      * @param float $diameter Diameter in kilometers
@@ -46,7 +47,7 @@ interface CelestialBodiesContract
         string $name,
         Type|string $type,
         ?array $atmosphere = null,
-        User|array|null $creator = null,
+        UserParam|array|null $creator = null,
         ?string $description = null,
         ?\DateTimeInterface $discoveredAt = null,
         ?string $failureCallbackURL = null,

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Webhooks;
+namespace ScalarBw0gpDevPythonPypiTest\Webhooks;
 
-use ScalarBw0gpDevTypescriptTest\Core\Concerns\SdkUnion;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\Contracts\Converter;
-use ScalarBw0gpDevTypescriptTest\Core\Conversion\Contracts\ConverterSource;
+use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkUnion;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\Converter;
+use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\ConverterSource;
 
 /**
- * @phpstan-import-type NewPlanetWebhookEventShape from \ScalarBw0gpDevTypescriptTest\Webhooks\NewPlanetWebhookEvent
+ * @phpstan-import-type NewPlanetWebhookEventShape from \ScalarBw0gpDevPythonPypiTest\Webhooks\NewPlanetWebhookEvent
  *
  * @phpstan-type UnwrapWebhookEventVariants = NewPlanetWebhookEvent
  * @phpstan-type UnwrapWebhookEventShape = UnwrapWebhookEventVariants|NewPlanetWebhookEventShape

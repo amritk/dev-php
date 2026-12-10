@@ -23,7 +23,7 @@ Complete reference of every operation, grouped by resource. See [the README](./R
 ```php
 <?php
 
-use ScalarBw0gpDevTypescriptTest\Client;
+use ScalarBw0gpDevPythonPypiTest\Client;
 
 $client = new Client(bearerAuth: getenv('BEARER_AUTH') ?: null);
 ```
@@ -147,11 +147,11 @@ Celestial bodies are the planets and satellites in the Scalar Galaxy.
 
 ```php
 $response = $client->celestialBodies->create(
-    name: 'Mars',
-    type: 'terrestrial',
+    name: 'Phobos',
+    type: 'moon',
     atmosphere: [[]],
     creator: [],
-    description: 'The red planet',
+    description: 'Phobos is the larger and innermost of the two moons of Mars.',
     discoveredAt: new \DateTimeImmutable('1610-01-07T00:00:00Z'),
     failureCallbackURL: 'https://example.com/webhook',
     habitabilityIndex: 0.68,

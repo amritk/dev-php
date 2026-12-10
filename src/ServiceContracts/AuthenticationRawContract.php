@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\ServiceContracts;
+namespace ScalarBw0gpDevPythonPypiTest\ServiceContracts;
 
-use ScalarBw0gpDevTypescriptTest\Authentication\AuthenticationCreateTokenParams;
-use ScalarBw0gpDevTypescriptTest\Authentication\AuthenticationCreateUserParams;
-use ScalarBw0gpDevTypescriptTest\Authentication\Token;
-use ScalarBw0gpDevTypescriptTest\Authentication\User;
-use ScalarBw0gpDevTypescriptTest\Core\Contracts\BaseResponse;
-use ScalarBw0gpDevTypescriptTest\Core\Exceptions\APIException;
-use ScalarBw0gpDevTypescriptTest\RequestOptions;
+use ScalarBw0gpDevPythonPypiTest\Authentication\AuthenticationCreateTokenParams;
+use ScalarBw0gpDevPythonPypiTest\Authentication\AuthenticationCreateUserParams;
+use ScalarBw0gpDevPythonPypiTest\Authentication\Token;
+use ScalarBw0gpDevPythonPypiTest\Authentication\User;
+use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseResponse;
+use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\APIException;
+use ScalarBw0gpDevPythonPypiTest\RequestOptions;
 
 /**
- * @phpstan-import-type RequestOpts from \ScalarBw0gpDevTypescriptTest\RequestOptions
+ * @phpstan-import-type RequestOpts from \ScalarBw0gpDevPythonPypiTest\RequestOptions
  */
 interface AuthenticationRawContract
 {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Services;
+namespace ScalarBw0gpDevPythonPypiTest\Services;
 
-use ScalarBw0gpDevTypescriptTest\Client;
-use ScalarBw0gpDevTypescriptTest\ServiceContracts\WebhooksRawContract;
+use ScalarBw0gpDevPythonPypiTest\Client;
+use ScalarBw0gpDevPythonPypiTest\ServiceContracts\WebhooksRawContract;
 
 final class WebhooksRawService implements WebhooksRawContract
 {

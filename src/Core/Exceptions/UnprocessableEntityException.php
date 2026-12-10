@@ -1,9 +1,9 @@
 <?php
 
-namespace ScalarBw0gpDevTypescriptTest\Core\Exceptions;
+namespace ScalarBw0gpDevPythonPypiTest\Core\Exceptions;
 
 class UnprocessableEntityException extends APIStatusException
 {
     /** @var string */
-    protected const DESC = 'ScalarBw0gpDevTypescriptTest Unprocessable Entity Exception';
+    protected const DESC = 'ScalarBw0gpDevPythonPypiTest Unprocessable Entity Exception';
 }

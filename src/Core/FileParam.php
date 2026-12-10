@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevTypescriptTest\Core;
+namespace ScalarBw0gpDevPythonPypiTest\Core;
 
 /**
  * Represents a file to upload in a multipart request.
@@ -32,7 +32,7 @@ final class FileParam
      * Create a FileParam from an open resource (e.g. from fopen()).
      *
      * @param resource $resource an open file resource
-     * @param string|null $filename Override the filename. Defaults to the resource URI basename.
+     * @param string|null $filename Override the filename. Defaults to the resource URI basename, or to an empty name for a resource without one.
      * @param string $contentType override the content type
      */
     public static function fromResource(
@@ -48,7 +48,9 @@ final class FileParam
 
         if (is_null($filename)) {
             $meta = stream_get_meta_data($resource);
-            $filename = basename($meta['uri'] ?? 'upload');
+            // A resource with no URI (a socket, a pipe) has no name to give, so none is invented: an
+            // empty filename still marks the part as a file upload.
+            $filename = basename($meta['uri'] ?? '');
         }
 
         return new self(

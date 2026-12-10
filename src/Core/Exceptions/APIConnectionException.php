@@ -1,9 +1,9 @@
 <?php
 
-namespace ScalarBw0gpDevTypescriptTest\Core\Exceptions;
+namespace ScalarBw0gpDevPythonPypiTest\Core\Exceptions;
 
 class APIConnectionException extends APIException
 {
     /** @var string */
-    protected const DESC = 'ScalarBw0gpDevTypescriptTest API Connection Error';
+    protected const DESC = 'ScalarBw0gpDevPythonPypiTest API Connection Error';
 }
