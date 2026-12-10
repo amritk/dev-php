@@ -123,7 +123,7 @@ jobs:
         env:
           PACKAGIST_USERNAME: ${{ secrets.PACKAGIST_USERNAME }}
           PACKAGIST_API_TOKEN: ${{ secrets.PACKAGIST_API_TOKEN || secrets.PACKAGIST_SAFE_KEY }}
-          PACKAGIST_PACKAGE_URL: "https://packagist.org/packages/scalar-bw0gp/dev-python-pypi-test"
+          PACKAGIST_PACKAGE_URL: "https://packagist.org/packages/amritk/dev-php"
         run: |
           if [ -z "${PACKAGIST_USERNAME}" ] && [ -z "${PACKAGIST_API_TOKEN}" ]; then
             echo "::notice title=Packagist update skipped::Neither of PACKAGIST_USERNAME and PACKAGIST_API_TOKEN is set, so Packagist was not notified of this release. It still picks up the tag through its GitHub hook if the package has one; add both secrets to have each release notify Packagist and check the package and credentials here."
