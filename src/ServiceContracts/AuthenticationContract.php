@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\ServiceContracts;
+namespace AmritkDevPhp\ServiceContracts;
 
-use ScalarBw0gpDevPythonPypiTest\Authentication\Token;
-use ScalarBw0gpDevPythonPypiTest\Authentication\User;
-use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\APIException;
-use ScalarBw0gpDevPythonPypiTest\RequestOptions;
+use AmritkDevPhp\Authentication\Token;
+use AmritkDevPhp\Authentication\User;
+use AmritkDevPhp\Core\Exceptions\APIException;
+use AmritkDevPhp\RequestOptions;
 
 /**
- * @phpstan-import-type RequestOpts from \ScalarBw0gpDevPythonPypiTest\RequestOptions
+ * @phpstan-import-type RequestOpts from \AmritkDevPhp\RequestOptions
  */
 interface AuthenticationContract
 {

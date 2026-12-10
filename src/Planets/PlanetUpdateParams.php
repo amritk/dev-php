@@ -2,27 +2,27 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Planets;
+namespace AmritkDevPhp\Planets;
 
-use ScalarBw0gpDevPythonPypiTest\Authentication\UserParam;
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Optional;
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Required;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkParams;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Atmosphere;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\PhysicalProperties;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Type;
+use AmritkDevPhp\Authentication\UserParam;
+use AmritkDevPhp\Core\Attributes\Optional;
+use AmritkDevPhp\Core\Attributes\Required;
+use AmritkDevPhp\Core\Concerns\SdkModel;
+use AmritkDevPhp\Core\Concerns\SdkParams;
+use AmritkDevPhp\Core\Contracts\BaseModel;
+use AmritkDevPhp\Planets\PlanetUpdateParams\Atmosphere;
+use AmritkDevPhp\Planets\PlanetUpdateParams\PhysicalProperties;
+use AmritkDevPhp\Planets\PlanetUpdateParams\Type;
 
 /**
  * Sometimes you make mistakes, that's fine. No worries, you can update all planets.
  *
- * @see ScalarBw0gpDevPythonPypiTest\Services\PlanetsService::update()
+ * @see AmritkDevPhp\Services\PlanetsService::update()
  *
- * @phpstan-import-type AtmosphereShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Atmosphere
- * @phpstan-import-type UserParamShape from \ScalarBw0gpDevPythonPypiTest\Authentication\UserParam
- * @phpstan-import-type PhysicalPropertiesShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\PhysicalProperties
- * @phpstan-import-type SatelliteParamShape from \ScalarBw0gpDevPythonPypiTest\Planets\SatelliteParam
+ * @phpstan-import-type AtmosphereShape from \AmritkDevPhp\Planets\PlanetUpdateParams\Atmosphere
+ * @phpstan-import-type UserParamShape from \AmritkDevPhp\Authentication\UserParam
+ * @phpstan-import-type PhysicalPropertiesShape from \AmritkDevPhp\Planets\PlanetUpdateParams\PhysicalProperties
+ * @phpstan-import-type SatelliteParamShape from \AmritkDevPhp\Planets\SatelliteParam
  *
  * @phpstan-type PlanetUpdateParamsShape = array{
  *   name: string,

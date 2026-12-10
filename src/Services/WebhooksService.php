@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Services;
+namespace AmritkDevPhp\Services;
 
-use ScalarBw0gpDevPythonPypiTest\Client;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion;
-use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\WebhookException;
-use ScalarBw0gpDevPythonPypiTest\Core\Util;
-use ScalarBw0gpDevPythonPypiTest\Core\WebhookVerifier;
-use ScalarBw0gpDevPythonPypiTest\ServiceContracts\WebhooksContract;
-use ScalarBw0gpDevPythonPypiTest\Webhooks\NewPlanetWebhookEvent;
-use ScalarBw0gpDevPythonPypiTest\Webhooks\UnwrapWebhookEvent;
+use AmritkDevPhp\Client;
+use AmritkDevPhp\Core\Conversion;
+use AmritkDevPhp\Core\Exceptions\WebhookException;
+use AmritkDevPhp\Core\Util;
+use AmritkDevPhp\Core\WebhookVerifier;
+use AmritkDevPhp\ServiceContracts\WebhooksContract;
+use AmritkDevPhp\Webhooks\NewPlanetWebhookEvent;
+use AmritkDevPhp\Webhooks\UnwrapWebhookEvent;
 
 final class WebhooksService implements WebhooksContract
 {

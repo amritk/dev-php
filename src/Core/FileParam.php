@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Core;
+namespace AmritkDevPhp\Core;
 
 /**
  * Represents a file to upload in a multipart request.

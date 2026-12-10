@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Core;
+namespace AmritkDevPhp\Core;
 
+use AmritkDevPhp\Core\Exceptions\AmritkDevPhpException;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamFactoryInterface;
 use Psr\Http\Message\StreamInterface;
 use Psr\Http\Message\UriInterface;
-use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\ScalarBw0gpDevPythonPypiTestException;
 
 /**
  * @phpstan-type SSEvent = array{
@@ -1049,7 +1049,7 @@ final class Util
      *
      * @return \Iterator<string>
      *
-     * @throws ScalarBw0gpDevPythonPypiTestException when one line is larger than the SDK accepts
+     * @throws AmritkDevPhpException when one line is larger than the SDK accepts
      */
     public static function decodeLines(\Iterator $stream): \Iterator
     {
@@ -1066,7 +1066,7 @@ final class Util
                 $buf = substr($buf, $start);
             }
             if (strlen($buf) > self::MAX_BODY_BYTES) {
-                throw new ScalarBw0gpDevPythonPypiTestException(
+                throw new AmritkDevPhpException(
                     'A streamed line is larger than the SDK accepts (64 MiB).',
                 );
             }
@@ -1124,7 +1124,7 @@ final class Util
                         }
                         // Each line is capped already, but an event can join any number of them.
                         if (strlen($acc['data']) > self::MAX_BODY_BYTES) {
-                            throw new ScalarBw0gpDevPythonPypiTestException(
+                            throw new AmritkDevPhpException(
                                 'A streamed event is larger than the SDK accepts (64 MiB).',
                             );
                         }
@@ -1173,7 +1173,7 @@ final class Util
             if (strlen($json) > self::MAX_BODY_BYTES) {
                 $body->close();
 
-                throw new ScalarBw0gpDevPythonPypiTestException(
+                throw new AmritkDevPhpException(
                     'The response body is larger than the SDK accepts (64 MiB).',
                 );
             }
@@ -1236,7 +1236,7 @@ final class Util
         foreach ($chunks as $chunk) {
             $joined .= $chunk;
             if (strlen($joined) > $limit) {
-                throw new ScalarBw0gpDevPythonPypiTestException(
+                throw new AmritkDevPhpException(
                     'The response body is larger than the SDK accepts (64 MiB).',
                 );
             }

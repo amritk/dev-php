@@ -6,8 +6,8 @@ declare(strict_types=1);
 
 namespace Tests;
 
+use AmritkDevPhp\Client;
 use PHPUnit\Framework\TestCase;
-use ScalarBw0gpDevPythonPypiTest\Client;
 
 /**
  * Base class of every smoke test under `tests/Services/`. Each test calls one SDK method the way the

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Attributes;
+namespace AmritkDevPhp\Core\Attributes;
 
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\Converter;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\ConverterSource;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\EnumOf;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\ListOf;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\MapOf;
+use AmritkDevPhp\Core\Conversion\Contracts\Converter;
+use AmritkDevPhp\Core\Conversion\Contracts\ConverterSource;
+use AmritkDevPhp\Core\Conversion\EnumOf;
+use AmritkDevPhp\Core\Conversion\ListOf;
+use AmritkDevPhp\Core\Conversion\MapOf;
 
 /**
  * @internal

@@ -2,28 +2,28 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\ServiceContracts;
+namespace AmritkDevPhp\ServiceContracts;
 
-use ScalarBw0gpDevPythonPypiTest\Authentication\UserParam;
-use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\APIException;
-use ScalarBw0gpDevPythonPypiTest\Core\FileParam;
-use ScalarBw0gpDevPythonPypiTest\Planets\Planet;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\Atmosphere;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\PhysicalProperties;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\Type;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetListResponse;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetUploadImageResponse;
-use ScalarBw0gpDevPythonPypiTest\Planets\SatelliteParam;
-use ScalarBw0gpDevPythonPypiTest\RequestOptions;
+use AmritkDevPhp\Authentication\UserParam;
+use AmritkDevPhp\Core\Exceptions\APIException;
+use AmritkDevPhp\Core\FileParam;
+use AmritkDevPhp\Planets\Planet;
+use AmritkDevPhp\Planets\PlanetCreateParams\Atmosphere;
+use AmritkDevPhp\Planets\PlanetCreateParams\PhysicalProperties;
+use AmritkDevPhp\Planets\PlanetCreateParams\Type;
+use AmritkDevPhp\Planets\PlanetListResponse;
+use AmritkDevPhp\Planets\PlanetUploadImageResponse;
+use AmritkDevPhp\Planets\SatelliteParam;
+use AmritkDevPhp\RequestOptions;
 
 /**
- * @phpstan-import-type AtmosphereShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\Atmosphere
- * @phpstan-import-type UserParamShape from \ScalarBw0gpDevPythonPypiTest\Authentication\UserParam
- * @phpstan-import-type PhysicalPropertiesShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\PhysicalProperties
- * @phpstan-import-type SatelliteParamShape from \ScalarBw0gpDevPythonPypiTest\Planets\SatelliteParam
- * @phpstan-import-type AtmosphereShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Atmosphere as AtmosphereShape1
- * @phpstan-import-type PhysicalPropertiesShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\PhysicalProperties as PhysicalPropertiesShape1
- * @phpstan-import-type RequestOpts from \ScalarBw0gpDevPythonPypiTest\RequestOptions
+ * @phpstan-import-type AtmosphereShape from \AmritkDevPhp\Planets\PlanetCreateParams\Atmosphere
+ * @phpstan-import-type UserParamShape from \AmritkDevPhp\Authentication\UserParam
+ * @phpstan-import-type PhysicalPropertiesShape from \AmritkDevPhp\Planets\PlanetCreateParams\PhysicalProperties
+ * @phpstan-import-type SatelliteParamShape from \AmritkDevPhp\Planets\SatelliteParam
+ * @phpstan-import-type AtmosphereShape from \AmritkDevPhp\Planets\PlanetUpdateParams\Atmosphere as AtmosphereShape1
+ * @phpstan-import-type PhysicalPropertiesShape from \AmritkDevPhp\Planets\PlanetUpdateParams\PhysicalProperties as PhysicalPropertiesShape1
+ * @phpstan-import-type RequestOpts from \AmritkDevPhp\RequestOptions
  */
 interface PlanetsContract
 {
@@ -77,12 +77,12 @@ interface PlanetsContract
      * @api
      *
      * @param int $planetID The ID of the planet to get
-     * @param \ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Type|value-of<\ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Type> $type
-     * @param list<\ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Atmosphere|AtmosphereShape1> $atmosphere Atmospheric composition
+     * @param \AmritkDevPhp\Planets\PlanetUpdateParams\Type|value-of<\AmritkDevPhp\Planets\PlanetUpdateParams\Type> $type
+     * @param list<\AmritkDevPhp\Planets\PlanetUpdateParams\Atmosphere|AtmosphereShape1> $atmosphere Atmospheric composition
      * @param UserParam|UserParamShape $creator A user
      * @param string $failureCallbackURL URL which gets invoked upon a failed operation
      * @param float $habitabilityIndex A score from 0 to 1 indicating potential habitability
-     * @param \ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\PhysicalProperties|PhysicalPropertiesShape1 $physicalProperties
+     * @param \AmritkDevPhp\Planets\PlanetUpdateParams\PhysicalProperties|PhysicalPropertiesShape1 $physicalProperties
      * @param list<SatelliteParam|SatelliteParamShape> $satellites
      * @param string $successCallbackURL URL which gets invoked upon a successful operation
      * @param list<string> $tags
@@ -93,7 +93,7 @@ interface PlanetsContract
     public function update(
         int $planetID,
         string $name,
-        \ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\Type|string $type,
+        \AmritkDevPhp\Planets\PlanetUpdateParams\Type|string $type,
         ?array $atmosphere = null,
         UserParam|array|null $creator = null,
         ?string $description = null,
@@ -101,7 +101,7 @@ interface PlanetsContract
         ?string $failureCallbackURL = null,
         ?float $habitabilityIndex = null,
         ?string $image = null,
-        \ScalarBw0gpDevPythonPypiTest\Planets\PlanetUpdateParams\PhysicalProperties|array|null $physicalProperties = null,
+        \AmritkDevPhp\Planets\PlanetUpdateParams\PhysicalProperties|array|null $physicalProperties = null,
         ?array $satellites = null,
         ?string $successCallbackURL = null,
         ?array $tags = null,

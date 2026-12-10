@@ -1,9 +1,9 @@
 <?php
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Exceptions;
+namespace AmritkDevPhp\Core\Exceptions;
 
 class ConflictException extends APIStatusException
 {
     /** @var string */
-    protected const DESC = 'ScalarBw0gpDevPythonPypiTest Conflict Exception';
+    protected const DESC = 'AmritkDevPhp Conflict Exception';
 }

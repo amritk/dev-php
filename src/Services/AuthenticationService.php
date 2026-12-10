@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Services;
+namespace AmritkDevPhp\Services;
 
-use ScalarBw0gpDevPythonPypiTest\Authentication\Token;
-use ScalarBw0gpDevPythonPypiTest\Authentication\User;
-use ScalarBw0gpDevPythonPypiTest\Client;
-use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\APIException;
-use ScalarBw0gpDevPythonPypiTest\Core\Util;
-use ScalarBw0gpDevPythonPypiTest\RequestOptions;
-use ScalarBw0gpDevPythonPypiTest\ServiceContracts\AuthenticationContract;
+use AmritkDevPhp\Authentication\Token;
+use AmritkDevPhp\Authentication\User;
+use AmritkDevPhp\Client;
+use AmritkDevPhp\Core\Exceptions\APIException;
+use AmritkDevPhp\Core\Util;
+use AmritkDevPhp\RequestOptions;
+use AmritkDevPhp\ServiceContracts\AuthenticationContract;
 
 /**
  * Some endpoints are public, but some require authentication. We provide all the required endpoints to create an account and authorize yourself.
  *
- * @phpstan-import-type RequestOpts from \ScalarBw0gpDevPythonPypiTest\RequestOptions
+ * @phpstan-import-type RequestOpts from \AmritkDevPhp\RequestOptions
  */
 final class AuthenticationService implements AuthenticationContract
 {

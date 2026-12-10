@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Concerns;
+namespace AmritkDevPhp\Core\Concerns;
 
-use ScalarBw0gpDevPythonPypiTest\Client;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseResponse;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\Converter;
-use ScalarBw0gpDevPythonPypiTest\Core\Conversion\Contracts\ConverterSource;
-use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\APIStatusException;
-use ScalarBw0gpDevPythonPypiTest\RequestOptions;
+use AmritkDevPhp\Client;
+use AmritkDevPhp\Core\Contracts\BaseResponse;
+use AmritkDevPhp\Core\Conversion\Contracts\Converter;
+use AmritkDevPhp\Core\Conversion\Contracts\ConverterSource;
+use AmritkDevPhp\Core\Exceptions\APIStatusException;
+use AmritkDevPhp\RequestOptions;
 
 /**
- * @phpstan-import-type NormalizedRequest from \ScalarBw0gpDevPythonPypiTest\Core\BaseClient
+ * @phpstan-import-type NormalizedRequest from \AmritkDevPhp\Core\BaseClient
  *
  * @internal
  *

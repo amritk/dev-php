@@ -2,27 +2,27 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Planets;
+namespace AmritkDevPhp\Planets;
 
-use ScalarBw0gpDevPythonPypiTest\Authentication\UserParam;
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Optional;
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Required;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkParams;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\Atmosphere;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\PhysicalProperties;
-use ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\Type;
+use AmritkDevPhp\Authentication\UserParam;
+use AmritkDevPhp\Core\Attributes\Optional;
+use AmritkDevPhp\Core\Attributes\Required;
+use AmritkDevPhp\Core\Concerns\SdkModel;
+use AmritkDevPhp\Core\Concerns\SdkParams;
+use AmritkDevPhp\Core\Contracts\BaseModel;
+use AmritkDevPhp\Planets\PlanetCreateParams\Atmosphere;
+use AmritkDevPhp\Planets\PlanetCreateParams\PhysicalProperties;
+use AmritkDevPhp\Planets\PlanetCreateParams\Type;
 
 /**
  * Time to play god and create a new planet. What do you think? Ah, don't think too much. What could go wrong anyway?
  *
- * @see ScalarBw0gpDevPythonPypiTest\Services\PlanetsService::create()
+ * @see AmritkDevPhp\Services\PlanetsService::create()
  *
- * @phpstan-import-type AtmosphereShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\Atmosphere
- * @phpstan-import-type UserParamShape from \ScalarBw0gpDevPythonPypiTest\Authentication\UserParam
- * @phpstan-import-type PhysicalPropertiesShape from \ScalarBw0gpDevPythonPypiTest\Planets\PlanetCreateParams\PhysicalProperties
- * @phpstan-import-type SatelliteParamShape from \ScalarBw0gpDevPythonPypiTest\Planets\SatelliteParam
+ * @phpstan-import-type AtmosphereShape from \AmritkDevPhp\Planets\PlanetCreateParams\Atmosphere
+ * @phpstan-import-type UserParamShape from \AmritkDevPhp\Authentication\UserParam
+ * @phpstan-import-type PhysicalPropertiesShape from \AmritkDevPhp\Planets\PlanetCreateParams\PhysicalProperties
+ * @phpstan-import-type SatelliteParamShape from \AmritkDevPhp\Planets\SatelliteParam
  *
  * @phpstan-type PlanetCreateParamsShape = array{
  *   name: string,

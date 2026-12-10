@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Implementation;
+namespace AmritkDevPhp\Core\Implementation;
 
+use AmritkDevPhp\Core\Util;
+use AmritkDevPhp\RequestOptions;
 use Psr\Http\Message\MessageInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\UriInterface;
-use ScalarBw0gpDevPythonPypiTest\Core\Util;
-use ScalarBw0gpDevPythonPypiTest\RequestOptions;
 
 /**
  * @internal
@@ -193,9 +193,7 @@ final class RequestLog
                     | JSON_INVALID_UTF8_SUBSTITUTE,
                 ) ?: ''
             );
-        error_log(
-            "[ScalarBw0gpDevPythonPypiTest] {$method}: {$message}{$encoded}",
-        );
+        error_log("[AmritkDevPhp] {$method}: {$message}{$encoded}");
     }
 
     /**

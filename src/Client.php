@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest;
+namespace AmritkDevPhp;
 
+use AmritkDevPhp\Core\BaseClient;
+use AmritkDevPhp\Core\Implementation\RequestLog;
+use AmritkDevPhp\Core\Implementation\StreamingHttpClient;
+use AmritkDevPhp\Core\Util;
+use AmritkDevPhp\Services\AuthenticationService;
+use AmritkDevPhp\Services\CelestialBodiesService;
+use AmritkDevPhp\Services\PlanetsService;
+use AmritkDevPhp\Services\WebhooksService;
 use Http\Discovery\Exception\NotFoundException;
 use Http\Discovery\Psr17FactoryDiscovery;
 use Http\Discovery\Psr18ClientDiscovery;
-use ScalarBw0gpDevPythonPypiTest\Core\BaseClient;
-use ScalarBw0gpDevPythonPypiTest\Core\Implementation\RequestLog;
-use ScalarBw0gpDevPythonPypiTest\Core\Implementation\StreamingHttpClient;
-use ScalarBw0gpDevPythonPypiTest\Core\Util;
-use ScalarBw0gpDevPythonPypiTest\Services\AuthenticationService;
-use ScalarBw0gpDevPythonPypiTest\Services\CelestialBodiesService;
-use ScalarBw0gpDevPythonPypiTest\Services\PlanetsService;
-use ScalarBw0gpDevPythonPypiTest\Services\WebhooksService;
 
 /**
- * @phpstan-import-type RequestOpts from \ScalarBw0gpDevPythonPypiTest\RequestOptions
+ * @phpstan-import-type RequestOpts from \AmritkDevPhp\RequestOptions
  */
 class Client extends BaseClient
 {

@@ -1,9 +1,9 @@
 <?php
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Exceptions;
+namespace AmritkDevPhp\Core\Exceptions;
 
 class RateLimitException extends APIStatusException
 {
     /** @var string */
-    protected const DESC = 'ScalarBw0gpDevPythonPypiTest Rate Limit Exception';
+    protected const DESC = 'AmritkDevPhp Rate Limit Exception';
 }

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Core\Contracts;
+namespace AmritkDevPhp\Core\Contracts;
 
 /**
- * @phpstan-import-type NormalizedRequest from \ScalarBw0gpDevPythonPypiTest\Core\BaseClient
+ * @phpstan-import-type NormalizedRequest from \AmritkDevPhp\Core\BaseClient
  *
  * @internal
  *

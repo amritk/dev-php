@@ -26,7 +26,7 @@ The full API of this library can be found in [api.md](./api.md).
 ## Installation
 
 ```sh
-composer require scalar-bw0gp/dev-python-pypi-test
+composer require amritk/dev-php
 ```
 
 <br />
@@ -36,7 +36,7 @@ composer require scalar-bw0gp/dev-python-pypi-test
 ```php
 <?php
 
-use ScalarBw0gpDevPythonPypiTest\Client;
+use AmritkDevPhp\Client;
 
 $client = new Client(bearerAuth: getenv('BEARER_AUTH') ?: null);
 
@@ -91,7 +91,7 @@ A non-success response throws an `APIStatusException`, or the subclass for its s
 ```php
 <?php
 
-use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\APIStatusException;
+use AmritkDevPhp\Core\Exceptions\APIStatusException;
 
 try {
     // ... call a method on $client
@@ -111,7 +111,7 @@ Configure the generated client by setting any of these options when you create i
 ```php
 <?php
 
-use ScalarBw0gpDevPythonPypiTest\Client;
+use AmritkDevPhp\Client;
 
 $client = new Client(requestOptions: ['timeout' => 30.0, 'maxRetries' => 2]);
 ```
@@ -138,9 +138,9 @@ Middleware runs around every HTTP attempt, retries and redirects included. Imple
 ```php
 <?php
 
+use AmritkDevPhp\Client;
+use AmritkDevPhp\Core\Exceptions\RetryableException;
 use Psr\Http\Message\RequestInterface;
-use ScalarBw0gpDevPythonPypiTest\Client;
-use ScalarBw0gpDevPythonPypiTest\Core\Exceptions\RetryableException;
 
 $client = new Client(requestOptions: [
     'middleware' => [
@@ -226,7 +226,7 @@ Pass any PSR-3 logger, such as Monolog, on the client for every request, or in o
 ```php
 <?php
 
-use ScalarBw0gpDevPythonPypiTest\Client;
+use AmritkDevPhp\Client;
 
 $client = new Client(requestOptions: [
     'logger' => $logger,

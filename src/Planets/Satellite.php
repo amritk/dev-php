@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace ScalarBw0gpDevPythonPypiTest\Planets;
+namespace AmritkDevPhp\Planets;
 
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Optional;
-use ScalarBw0gpDevPythonPypiTest\Core\Attributes\Required;
-use ScalarBw0gpDevPythonPypiTest\Core\Concerns\SdkModel;
-use ScalarBw0gpDevPythonPypiTest\Core\Contracts\BaseModel;
-use ScalarBw0gpDevPythonPypiTest\Planets\Satellite\Orbit;
-use ScalarBw0gpDevPythonPypiTest\Planets\Satellite\Type;
+use AmritkDevPhp\Core\Attributes\Optional;
+use AmritkDevPhp\Core\Attributes\Required;
+use AmritkDevPhp\Core\Concerns\SdkModel;
+use AmritkDevPhp\Core\Contracts\BaseModel;
+use AmritkDevPhp\Planets\Satellite\Orbit;
+use AmritkDevPhp\Planets\Satellite\Type;
 
 /**
  * Every satellite in the Scalar Galaxy.
  *
- * @phpstan-import-type OrbitShape from \ScalarBw0gpDevPythonPypiTest\Planets\Satellite\Orbit
+ * @phpstan-import-type OrbitShape from \AmritkDevPhp\Planets\Satellite\Orbit
  *
  * @phpstan-type SatelliteShape = array{
  *   name: string,
